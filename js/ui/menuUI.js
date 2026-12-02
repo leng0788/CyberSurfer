@@ -549,14 +549,6 @@ export class MenuUI {
                 <option value="turbo" ${s.gameSpeed === 'turbo' ? 'selected' : ''}>Turbo (High-Speed Reflexes)</option>
               </select>
             </label>
-            <label class="setting-row">
-              <span>On-Screen Touch Buttons</span>
-              <select id="set-touch" class="cyber-input">
-                <option value="auto" ${s.showTouchControls === 'auto' ? 'selected' : ''}>Auto-Detect Mobile / Tablet</option>
-                <option value="always" ${s.showTouchControls === 'always' ? 'selected' : ''}>Always Visible</option>
-                <option value="off" ${s.showTouchControls === 'off' ? 'selected' : ''}>Hidden (Swipe / Keyboard Only)</option>
-              </select>
-            </label>
           </div>
 
           <div class="glass-card">
@@ -589,7 +581,7 @@ export class MenuUI {
         muted: document.getElementById('set-muted').checked,
         graphicsQuality: document.getElementById('set-graphics').value,
         gameSpeed: document.getElementById('set-speed').value,
-        showTouchControls: document.getElementById('set-touch').value,
+        showTouchControls: 'off',
         reducedMotion: document.getElementById('set-reduced').checked,
         highContrast: document.getElementById('set-contrast').checked,
         largeText: document.getElementById('set-large').checked,

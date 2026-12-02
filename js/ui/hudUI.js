@@ -16,6 +16,8 @@ export class HudUI {
     this.gateBanner = document.getElementById('decision-gate-banner');
     this.answerBanner = document.getElementById('answer-feedback-banner');
     this.answerTimer = null;
+    this.gateActive = false;
+    this.pendingToasts = [];
     this.toastStack = document.getElementById('toast-stack');
     this.overlay = document.getElementById('game-modal-overlay');
     this.mobilePad = document.getElementById('mobile-controls');
@@ -54,17 +56,16 @@ export class HudUI {
     if (!show) {
       this.hideDecisionGate();
       this.hideAnswerFeedback();
+      this.clearToasts();
+      this.pendingToasts = [];
       this.overlay.classList.add('hidden');
     }
     this.updateMobileControlsVisibility(show);
   }
 
-  updateMobileControlsVisibility(isPlaying) {
+  updateMobileControlsVisibility() {
     if (!this.mobilePad) return;
-    const mode = storage.settings.showTouchControls || 'auto';
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 900;
-    const shouldShow = isPlaying && (mode === 'always' || (mode === 'auto' && isTouch));
-    this.mobilePad.classList.toggle('hidden', !shouldShow);
+    this.mobilePad.classList.add('hidden');
   }
 
   update(snap) {
@@ -126,7 +127,9 @@ export class HudUI {
 
   showDecisionGate(gate) {
     if (!gate) return;
+    this.gateActive = true;
     this.hideAnswerFeedback();
+    this.clearToasts();
     const laneNames = ['LEFT LANE', 'MIDDLE LANE', 'RIGHT LANE'];
     this.gateBanner.innerHTML = `
       <div class="gate-banner-inner">
@@ -149,12 +152,17 @@ export class HudUI {
   }
 
   hideDecisionGate() {
+    this.gateActive = false;
     this.gateBanner.classList.add('hidden');
   }
 
   showAnswerFeedback({ isCorrect, title, safeAnswer, explanation, bonusText = '', duration = 4600 }) {
     if (!this.answerBanner) return;
     if (this.answerTimer) clearTimeout(this.answerTimer);
+    this.clearToasts();
+
+    const isCompact = window.innerWidth <= 780;
+    const effectiveDuration = isCompact ? Math.min(duration, 3600) : duration;
 
     this.answerBanner.className = `answer-feedback-banner ${isCorrect ? 'fb-correct' : 'fb-wrong'}`;
     this.answerBanner.innerHTML = `
@@ -171,8 +179,11 @@ export class HudUI {
 
     this.answerTimer = setTimeout(() => {
       this.answerBanner.classList.add('fb-fade-out');
-      setTimeout(() => this.hideAnswerFeedback(), 320);
-    }, duration);
+      setTimeout(() => {
+        this.hideAnswerFeedback();
+        this._flushPendingToasts();
+      }, 320);
+    }, effectiveDuration);
   }
 
   hideAnswerFeedback() {
@@ -186,7 +197,40 @@ export class HudUI {
     }
   }
 
+  clearToasts() {
+    if (this.toastStack) {
+      this.toastStack.innerHTML = '';
+    }
+  }
+
+  _flushPendingToasts() {
+    if (this.gateActive || !this.pendingToasts.length) return;
+    const next = this.pendingToasts.shift();
+    if (next) this.showToast(next);
+  }
+
   showToast({ title, body, variant = 'info', duration = 4200 }) {
+    if (!this.toastStack) return;
+
+    // Never let notifications overlap an active Decision Gate question or Answer Feedback!
+    const feedbackVisible = this.answerBanner && !this.answerBanner.classList.contains('hidden');
+    if (this.gateActive || feedbackVisible) {
+      // Queue important achievement/revival notifications for after the question/feedback clears
+      if (variant === 'amber' || variant === 'success') {
+        if (this.pendingToasts.length < 2) {
+          this.pendingToasts.push({ title, body, variant, duration });
+        }
+      }
+      return;
+    }
+
+    const isCompact = window.innerWidth <= 780;
+    const maxVisible = isCompact ? 1 : 2;
+    while (this.toastStack.children.length >= maxVisible) {
+      this.toastStack.firstElementChild?.remove();
+    }
+
+    const effectiveDuration = isCompact ? Math.min(duration, 2800) : duration;
     const el = document.createElement('div');
     el.className = `cyber-toast toast-${variant}`;
     el.innerHTML = `
@@ -196,8 +240,8 @@ export class HudUI {
     this.toastStack.appendChild(el);
     setTimeout(() => {
       el.classList.add('fade-out');
-      setTimeout(() => el.remove(), 350);
-    }, duration);
+      setTimeout(() => el.remove(), 300);
+    }, effectiveDuration);
   }
 
   showPauseMenu() {

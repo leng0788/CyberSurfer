@@ -149,7 +149,7 @@ export function getDefaultSettings() {
     highContrast: false,
     largeText: false,
     extendedGateTime: false,
-    showTouchControls: 'auto' // auto | always | off
+    showTouchControls: 'off' // off (swipe & keyboard controls)
   };
 }
 

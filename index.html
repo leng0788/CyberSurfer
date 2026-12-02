@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/main.css?v=2" />
-  <link rel="stylesheet" href="./css/hud.css?v=2" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=2" />
+  <link rel="stylesheet" href="./css/main.css?v=3" />
+  <link rel="stylesheet" href="./css/hud.css?v=3" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=3" />
   <script type="importmap">
     {
       "imports": {
@@ -90,18 +90,6 @@
 
     <!-- Educational Feedback & Achievement Toasts -->
     <div id="toast-stack" class="toast-stack"></div>
-
-    <!-- Mobile / Tablet On-Screen Directional Controls -->
-    <div id="mobile-controls" class="mobile-controls hidden">
-      <div class="mobile-dpad">
-        <button class="touch-btn" data-touch-action="left" aria-label="Move Left">&larr;</button>
-        <div class="touch-mid-col">
-          <button class="touch-btn" data-touch-action="jump" aria-label="Jump">&uarr;</button>
-          <button class="touch-btn" data-touch-action="slide" aria-label="Slide">&darr;</button>
-        </div>
-        <button class="touch-btn" data-touch-action="right" aria-label="Move Right">&rarr;</button>
-      </div>
-    </div>
   </div>
 
   <!-- Full-Screen Overlay Views (Menus, Dashboard, Library, Lecturer Mode) -->
@@ -290,7 +278,7 @@ function getDefaultSettings() {
     highContrast: false,
     largeText: false,
     extendedGateTime: false,
-    showTouchControls: 'auto' // auto | always | off
+    showTouchControls: 'off' // off (swipe & keyboard controls)
   };
 }
 
@@ -6688,14 +6676,6 @@ class MenuUI {
                 <option value="turbo" ${s.gameSpeed === 'turbo' ? 'selected' : ''}>Turbo (High-Speed Reflexes)</option>
               </select>
             </label>
-            <label class="setting-row">
-              <span>On-Screen Touch Buttons</span>
-              <select id="set-touch" class="cyber-input">
-                <option value="auto" ${s.showTouchControls === 'auto' ? 'selected' : ''}>Auto-Detect Mobile / Tablet</option>
-                <option value="always" ${s.showTouchControls === 'always' ? 'selected' : ''}>Always Visible</option>
-                <option value="off" ${s.showTouchControls === 'off' ? 'selected' : ''}>Hidden (Swipe / Keyboard Only)</option>
-              </select>
-            </label>
           </div>
 
           <div class="glass-card">
@@ -6728,7 +6708,7 @@ class MenuUI {
         muted: document.getElementById('set-muted').checked,
         graphicsQuality: document.getElementById('set-graphics').value,
         gameSpeed: document.getElementById('set-speed').value,
-        showTouchControls: document.getElementById('set-touch').value,
+        showTouchControls: 'off',
         reducedMotion: document.getElementById('set-reduced').checked,
         highContrast: document.getElementById('set-contrast').checked,
         largeText: document.getElementById('set-large').checked,
@@ -6834,6 +6814,8 @@ class HudUI {
     this.gateBanner = document.getElementById('decision-gate-banner');
     this.answerBanner = document.getElementById('answer-feedback-banner');
     this.answerTimer = null;
+    this.gateActive = false;
+    this.pendingToasts = [];
     this.toastStack = document.getElementById('toast-stack');
     this.overlay = document.getElementById('game-modal-overlay');
     this.mobilePad = document.getElementById('mobile-controls');
@@ -6872,17 +6854,16 @@ class HudUI {
     if (!show) {
       this.hideDecisionGate();
       this.hideAnswerFeedback();
+      this.clearToasts();
+      this.pendingToasts = [];
       this.overlay.classList.add('hidden');
     }
     this.updateMobileControlsVisibility(show);
   }
 
-  updateMobileControlsVisibility(isPlaying) {
+  updateMobileControlsVisibility() {
     if (!this.mobilePad) return;
-    const mode = storage.settings.showTouchControls || 'auto';
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 900;
-    const shouldShow = isPlaying && (mode === 'always' || (mode === 'auto' && isTouch));
-    this.mobilePad.classList.toggle('hidden', !shouldShow);
+    this.mobilePad.classList.add('hidden');
   }
 
   update(snap) {
@@ -6944,7 +6925,9 @@ class HudUI {
 
   showDecisionGate(gate) {
     if (!gate) return;
+    this.gateActive = true;
     this.hideAnswerFeedback();
+    this.clearToasts();
     const laneNames = ['LEFT LANE', 'MIDDLE LANE', 'RIGHT LANE'];
     this.gateBanner.innerHTML = `
       <div class="gate-banner-inner">
@@ -6967,12 +6950,17 @@ class HudUI {
   }
 
   hideDecisionGate() {
+    this.gateActive = false;
     this.gateBanner.classList.add('hidden');
   }
 
   showAnswerFeedback({ isCorrect, title, safeAnswer, explanation, bonusText = '', duration = 4600 }) {
     if (!this.answerBanner) return;
     if (this.answerTimer) clearTimeout(this.answerTimer);
+    this.clearToasts();
+
+    const isCompact = window.innerWidth <= 780;
+    const effectiveDuration = isCompact ? Math.min(duration, 3600) : duration;
 
     this.answerBanner.className = `answer-feedback-banner ${isCorrect ? 'fb-correct' : 'fb-wrong'}`;
     this.answerBanner.innerHTML = `
@@ -6989,8 +6977,11 @@ class HudUI {
 
     this.answerTimer = setTimeout(() => {
       this.answerBanner.classList.add('fb-fade-out');
-      setTimeout(() => this.hideAnswerFeedback(), 320);
-    }, duration);
+      setTimeout(() => {
+        this.hideAnswerFeedback();
+        this._flushPendingToasts();
+      }, 320);
+    }, effectiveDuration);
   }
 
   hideAnswerFeedback() {
@@ -7004,7 +6995,40 @@ class HudUI {
     }
   }
 
+  clearToasts() {
+    if (this.toastStack) {
+      this.toastStack.innerHTML = '';
+    }
+  }
+
+  _flushPendingToasts() {
+    if (this.gateActive || !this.pendingToasts.length) return;
+    const next = this.pendingToasts.shift();
+    if (next) this.showToast(next);
+  }
+
   showToast({ title, body, variant = 'info', duration = 4200 }) {
+    if (!this.toastStack) return;
+
+    // Never let notifications overlap an active Decision Gate question or Answer Feedback!
+    const feedbackVisible = this.answerBanner && !this.answerBanner.classList.contains('hidden');
+    if (this.gateActive || feedbackVisible) {
+      // Queue important achievement/revival notifications for after the question/feedback clears
+      if (variant === 'amber' || variant === 'success') {
+        if (this.pendingToasts.length < 2) {
+          this.pendingToasts.push({ title, body, variant, duration });
+        }
+      }
+      return;
+    }
+
+    const isCompact = window.innerWidth <= 780;
+    const maxVisible = isCompact ? 1 : 2;
+    while (this.toastStack.children.length >= maxVisible) {
+      this.toastStack.firstElementChild?.remove();
+    }
+
+    const effectiveDuration = isCompact ? Math.min(duration, 2800) : duration;
     const el = document.createElement('div');
     el.className = `cyber-toast toast-${variant}`;
     el.innerHTML = `
@@ -7014,8 +7038,8 @@ class HudUI {
     this.toastStack.appendChild(el);
     setTimeout(() => {
       el.classList.add('fade-out');
-      setTimeout(() => el.remove(), 350);
-    }, duration);
+      setTimeout(() => el.remove(), 300);
+    }, effectiveDuration);
   }
 
   showPauseMenu() {

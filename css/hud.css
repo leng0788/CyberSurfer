@@ -197,7 +197,7 @@
   bottom: 20px;
   right: 20px;
   width: min(460px, calc(100vw - 32px));
-  z-index: 36;
+  z-index: 44;
   pointer-events: none;
   animation: cornerSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -280,7 +280,7 @@
   bottom: 20px;
   right: 20px;
   width: min(440px, calc(100vw - 32px));
-  z-index: 38;
+  z-index: 42;
   pointer-events: none;
   animation: cornerSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   transition: opacity 0.32s ease, transform 0.32s ease;
@@ -356,7 +356,7 @@
   color: #e2e8f0;
 }
 
-/* Educational Power-Up & Achievement Toasts (Top-Right so they never overlap Q&A at Bottom-Right) */
+/* Educational Power-Up & Achievement Toasts (Top-Right, lower priority than Q&A) */
 .toast-stack {
   position: fixed;
   top: 84px;
@@ -365,7 +365,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  z-index: 40;
+  pointer-events: none;
+  z-index: 35;
 }
 
 .cyber-toast {
@@ -692,115 +693,121 @@
     grid-template-columns: 1fr;
   }
   .game-hud {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     padding: calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
   }
   .hud-top-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
   }
   .hud-right {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr) 36px;
-    gap: 5px;
+    grid-template-columns: repeat(4, 1fr) 34px;
+    gap: 4px;
     width: 100%;
     align-items: stretch;
   }
   .hud-stat-chip {
-    padding: 4px 5px;
+    padding: 3px 4px;
     border-radius: 8px;
     text-align: center;
     min-width: 0;
   }
   .hud-stat-chip span {
-    font-size: 0.5rem;
+    font-size: 0.48rem;
   }
   .hud-stat-chip strong {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     display: block;
   }
   .hud-btn {
-    width: 36px;
+    width: 34px;
     height: auto;
-    min-height: 36px;
+    min-height: 32px;
     border-radius: 8px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
   .hud-left {
     order: 2;
     width: 100%;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
   }
   .hud-level-pill {
-    font-size: 0.66rem;
-    padding: 5px 8px;
-    border-radius: 8px;
+    font-size: 0.62rem;
+    padding: 4px 7px;
+    border-radius: 7px;
   }
   .hud-vital-group {
-    padding: 4px 7px;
-    gap: 6px;
-    border-radius: 8px;
+    padding: 3px 6px;
+    gap: 5px;
+    border-radius: 7px;
   }
   .hp-pip {
-    width: 16px;
-    height: 9px;
+    width: 15px;
+    height: 8px;
   }
   .shield-pill,
   .pu-chip {
-    font-size: 0.58rem;
-    padding: 3px 6px;
+    font-size: 0.56rem;
+    padding: 2px 5px;
   }
   .hud-center {
     order: 3;
     width: 100%;
     min-width: 0;
     align-items: stretch;
-    gap: 5px;
+    gap: 4px;
   }
   .mission-progress-wrap,
   .boss-hud-wrap {
     width: 100%;
-    padding: 5px 9px;
-    border-radius: 9px;
+    padding: 4px 8px;
+    border-radius: 8px;
   }
   .mission-progress-meta {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     margin-bottom: 3px;
   }
   .boss-label {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
   }
 
-  /* Place Decision Gate & Feedback banners right below the compact top HUD so they never overlap touch controls */
+  /* Flow-stacked Decision Gate & Feedback banners directly below top HUD — zero overlap with HUD, toasts, or D-pad */
   .decision-gate-banner,
   .answer-feedback-banner {
-    top: calc(122px + env(safe-area-inset-top));
+    position: relative;
+    top: auto;
     bottom: auto;
-    left: 10px;
-    right: 10px;
-    width: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
   }
   .gate-banner-inner,
   .answer-fb-card {
-    padding: 10px 10px;
+    padding: 9px 10px;
     border-radius: 14px;
+    background: linear-gradient(160deg, rgba(6, 16, 42, 0.86), rgba(14, 24, 58, 0.84));
   }
   .gate-banner-top {
-    margin-bottom: 5px;
-    gap: 5px;
+    margin-bottom: 4px;
+    gap: 4px;
   }
   .gate-sub {
-    font-size: 0.68rem;
+    display: none;
   }
   .gate-question {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     margin-bottom: 7px;
-    line-height: 1.3;
+    line-height: 1.28;
   }
   /* Preserve Left / Middle / Right spatial alignment with the 3D lanes below */
   .gate-lanes-preview {
@@ -812,7 +819,7 @@
     border-radius: 9px;
   }
   .lane-tag {
-    font-size: 0.5rem;
+    font-size: 0.48rem;
     margin-bottom: 2px;
   }
   .lane-val {
@@ -820,34 +827,49 @@
     line-height: 1.2;
     word-break: break-word;
   }
+  .answer-fb-head {
+    margin-bottom: 4px;
+  }
   .answer-fb-title {
-    font-size: 0.86rem;
+    font-size: 0.82rem;
+    margin-bottom: 3px;
   }
   .answer-fb-safe {
-    font-size: 0.76rem;
-    padding: 3px 9px;
+    font-size: 0.74rem;
+    padding: 3px 8px;
+    margin-bottom: 4px;
   }
   .answer-fb-body {
-    font-size: 0.78rem;
-    line-height: 1.35;
+    font-size: 0.76rem;
+    line-height: 1.32;
   }
 
-  /* Compact Toasts below top HUD */
+  /* Slim single toast in flex flow below top HUD (automatically cleared whenever a question or feedback is active) */
   .toast-stack {
-    top: calc(122px + env(safe-area-inset-top));
-    left: 10px;
-    right: 10px;
-    width: auto;
-    gap: 6px;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    gap: 5px;
   }
   .cyber-toast {
-    padding: 9px 11px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(7, 16, 36, 0.82);
+    backdrop-filter: blur(6px);
   }
   .toast-title {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    margin-bottom: 2px;
   }
   .toast-body {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   /* Center ergonomic mobile D-Pad at bottom with safe-area margin */
