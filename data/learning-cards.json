@@ -1,0 +1,627 @@
+[
+  {
+    "id": "l1_c1",
+    "levelId": 1,
+    "topic": "Password Security",
+    "title": "Password Length & Entropy",
+    "concept": "Why Length Beats Clever Substitutions",
+    "infographic": "password_entropy",
+    "explanation": "Password strength depends primarily on entropy — the unpredictability and total keyspace an attacker must search during a brute-force or dictionary attack. Modern GPUs can test billions of short hashes per second, meaning an 8-character password with symbols (like P@ssw0rd) is far weaker than a 16+ character random passphrase.",
+    "realWorldExample": "In multiple corporate credential leaks, attackers cracked over 75% of 8-character 'complex' passwords within hours using rule-based tools like Hashcat, while random 4-word passphrases remained uncracked.",
+    "bestPractices": [
+      "Use at least 14–16 characters, or a random 4+ word passphrase (e.g., 'cobalt-lantern-orbit-quartz').",
+      "Avoid predictable substitutions like '@' for 'a' or '123' at the end.",
+      "Follow NIST SP 800-63B guidance: prioritise length and screen against breached password lists."
+    ],
+    "knowledgeCheck": {
+      "question": "Which property contributes the MOST to defending a password against offline brute-force cracking?",
+      "options": [
+        "Replacing the letter 'e' with '3' in an 8-character word",
+        "High total length combined with true unpredictability (entropy)",
+        "Changing the same short password every 30 days by incrementing a number"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each added random character multiplies the search space exponentially, making length + unpredictability dramatically stronger than predictable substitutions or incremental rotation."
+    }
+  },
+  {
+    "id": "l1_c2",
+    "levelId": 1,
+    "topic": "Password Security",
+    "title": "Password Uniqueness & Credential Stuffing",
+    "concept": "Stopping Domino-Effect Account Takeovers",
+    "infographic": "credential_stuffing",
+    "explanation": "Credential stuffing is an automated attack where adversaries take username-and-password pairs leaked from one breached website and test them across banking, email, university, and cloud accounts. Reusing even a strong password across multiple services turns one minor site breach into a full identity compromise.",
+    "realWorldExample": "When a small gaming forum suffered an SQL injection breach exposing plaintext credentials, attackers used automated bots within minutes to compromise thousands of reused corporate VPN and email accounts.",
+    "bestPractices": [
+      "Never reuse a password across two different websites or services.",
+      "Use unique, randomly generated credentials for critical accounts like email, banking, and Git repositories.",
+      "Check breach notification services (such as Have I Been Pwned) and immediately rotate any exposed credentials."
+    ],
+    "knowledgeCheck": {
+      "question": "Why is reusing one strong 18-character password across multiple websites still dangerous?",
+      "options": [
+        "Web browsers refuse to autofill passwords longer than 16 characters",
+        "If one site is breached, attackers use credential stuffing to unlock all your other accounts",
+        "Long passwords expire faster when used on multiple domains"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even a high-entropy password loses all protection if leaked by a single poorly secured site and reused elsewhere."
+    }
+  },
+  {
+    "id": "l1_c3",
+    "levelId": 1,
+    "topic": "Password Security",
+    "title": "Multi-Factor Authentication (MFA)",
+    "concept": "Defense Beyond Just a Password",
+    "infographic": "mfa_flow",
+    "explanation": "Multi-Factor Authentication requires two or more independent proof categories before granting access: something you know (password/PIN), something you have (authenticator app, FIDO2 security key), or something you are (biometrics). Even if an attacker steals your password, MFA blocks unauthorized login.",
+    "realWorldExample": "Microsoft security telemetry found that accounts protected with MFA block over 99.9% of automated account compromise attacks, and phishing-resistant FIDO2/Passkeys even stop real-time adversary-in-the-middle proxies.",
+    "bestPractices": [
+      "Prefer hardware security keys (FIDO2/WebAuthn), passkeys, or TOTP authenticator apps over SMS codes.",
+      "Never approve unexpected MFA push notifications ('MFA fatigue' attacks).",
+      "Store MFA recovery backup codes securely offline or in an encrypted vault."
+    ],
+    "knowledgeCheck": {
+      "question": "Which combination represents genuine Multi-Factor Authentication?",
+      "options": [
+        "A password plus a secret security question",
+        "A password (something you know) plus a FIDO2 hardware key (something you have)",
+        "Two different passwords entered on consecutive screens"
+      ],
+      "correctIndex": 1,
+      "explanation": "True MFA combines distinct authentication categories. Two passwords or a password + security question are both 'something you know' (single-factor)."
+    }
+  },
+  {
+    "id": "l1_c4",
+    "levelId": 1,
+    "topic": "Password Security",
+    "title": "Password Managers & Encrypted Vaults",
+    "concept": "Scaling Unique Strong Passwords Effortlessly",
+    "infographic": "password_manager",
+    "explanation": "Humans cannot memorise 100+ unique, random 20-character passwords. A password manager encrypts all your credentials inside a zero-knowledge vault protected by a single strong master passphrase and MFA, automatically generating random passwords and checking domain names before autofilling.",
+    "realWorldExample": "An IT student accidentally clicked a convincing lookalike university portal (un1versity-login.com). Because their password manager checks the exact domain name, it refused to autofill — alerting them immediately to the phishing site.",
+    "bestPractices": [
+      "Choose a reputable, independently audited password manager (e.g., Bitwarden, 1Password, KeePassXC).",
+      "Protect the vault with a long, unique master passphrase you never use anywhere else, plus MFA.",
+      "Rely on built-in domain matching autofill to spot spoofed phishing domains."
+    ],
+    "knowledgeCheck": {
+      "question": "What extra anti-phishing benefit do reputable password managers provide?",
+      "options": [
+        "They delete phishing emails from your ISP server automatically",
+        "They verify the exact website domain and refuse to autofill credentials on spoofed lookalike domains",
+        "They broadcast your password in encrypted form to verify the website"
+      ],
+      "correctIndex": 1,
+      "explanation": "Password managers bind stored credentials to exact legitimate domains, so they will not autofill on fraudulent lookalike URLs."
+    }
+  },
+  {
+    "id": "l1_c5",
+    "levelId": 1,
+    "topic": "Password Security",
+    "title": "Hashing, Salting & Passkeys",
+    "concept": "How Modern Systems Protect Stored Credentials",
+    "infographic": "hashing_salt",
+    "explanation": "Secure applications never store passwords in plaintext. Instead, they combine each password with a unique random value called a 'salt' and run it through a slow, memory-hard hashing algorithm (like Argon2id or bcrypt). Meanwhile, Passkeys eliminate shared secrets entirely using public-key cryptography.",
+    "realWorldExample": "When two users chose the same password on a salted Argon2id system, their stored hashes looked completely different, neutralizing precomputed rainbow-table attacks during a database leak.",
+    "bestPractices": [
+      "As an IT developer, always hash passwords with Argon2id, scrypt, or bcrypt — never MD5 or unsalted SHA-1.",
+      "Adopt Passkeys (WebAuthn) on accounts that support them for phishing-resistant sign-in.",
+      "Avoid services that email your password back to you in plaintext (a sign of insecure storage)."
+    ],
+    "knowledgeCheck": {
+      "question": "What is the primary purpose of adding a unique random 'salt' to each password before hashing?",
+      "options": [
+        "To make identical passwords produce completely different hashes and defeat precomputed rainbow tables",
+        "To allow administrators to decrypt the password when a user forgets it",
+        "To compress the database storage size by 50%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Salting ensures identical passwords yield unique hashes, forcing attackers to crack each user's hash individually rather than using precomputed tables."
+    }
+  },
+  {
+    "id": "l2_c1",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "title": "Viruses vs. Worms",
+    "concept": "Understanding How Malware Propagates",
+    "infographic": "virus_vs_worm",
+    "explanation": "A computer virus attaches itself to a legitimate host file or document and requires user execution (such as opening an infected file) to spread. A worm is a standalone malicious program that self-replicates across networks automatically by exploiting unpatched software vulnerabilities — requiring zero human interaction.",
+    "realWorldExample": "The WannaCry worm exploited the unpatched SMBv1 EternalBlue vulnerability (MS17-010), automatically jumping from one hospital or enterprise PC to another across entire local networks in seconds.",
+    "bestPractices": [
+      "Apply OS and network service patches promptly to eliminate wormable vulnerabilities.",
+      "Segment critical internal networks so a single compromised host cannot reach every subnet.",
+      "Disable unnecessary legacy network protocols like SMBv1."
+    ],
+    "knowledgeCheck": {
+      "question": "What key characteristic distinguishes a network worm from a traditional computer virus?",
+      "options": [
+        "A worm can self-replicate across networks without needing a host file or user interaction",
+        "A worm only infects mobile phones, while viruses only infect servers",
+        "A worm cannot cause damage unless manually emailed by the victim"
+      ],
+      "correctIndex": 0,
+      "explanation": "Worms are standalone and self-propagate autonomously over network vulnerabilities, whereas viruses require a host file/program and execution trigger."
+    }
+  },
+  {
+    "id": "l2_c2",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "title": "Trojans & Supply-Chain Traps",
+    "concept": "Malware Disguised as Legitimate Software",
+    "infographic": "trojan_horse",
+    "explanation": "Named after the mythical Trojan Horse, a Trojan masquerades as useful or harmless software — such as a cracked game, fake PDF converter, or counterfeit browser update. Once installed by the tricked user, it secretly opens backdoors, steals credentials, or downloads additional malware payloads.",
+    "realWorldExample": "Students searching for 'free cracked IDE license keygens' frequently download infostealer Trojans that silently harvest saved browser cookies, session tokens, and SSH keys in the background.",
+    "bestPractices": [
+      "Download software exclusively from official vendor websites, verified repositories, or trusted app stores.",
+      "Verify cryptographic checksums (SHA-256) or digital signatures for critical developer tools.",
+      "Run unfamiliar binaries inside an isolated sandbox or virtual machine rather than your host OS."
+    ],
+    "knowledgeCheck": {
+      "question": "How does a Trojan typically gain execution on a target workstation?",
+      "options": [
+        "By disguising itself as a legitimate or desirable program so the user voluntarily runs it",
+        "By physically melting the RAM chips inside the laptop",
+        "By exclusively spreading through unplugged Ethernet cables"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trojans rely on deception — posing as helpful utilities, installers, or cracks — to persuade users to execute them."
+    }
+  },
+  {
+    "id": "l2_c3",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "title": "Ransomware & Immutable Backups",
+    "concept": "Surviving Cyber Extortion Attacks",
+    "infographic": "ransomware_321",
+    "explanation": "Ransomware encrypts a victim's files (and often exfiltrates sensitive data for double extortion) before demanding cryptocurrency payment for a decryption key. Paying the ransom offers no guarantee of recovery and funds further attacks. The strongest defense is resilient offline/immutable backups.",
+    "realWorldExample": "A university lab hit by ransomware avoided paying a $500,000 ransom because their IT team maintained air-gapped, offline 3-2-1 backups and restored critical research servers within 24 hours.",
+    "bestPractices": [
+      "Follow the 3-2-1 backup rule: 3 copies of data, on 2 different media types, with 1 copy offline/immutable.",
+      "Enforce the Principle of Least Privilege so malware cannot encrypt shared network drives.",
+      "Regularly test backup restoration — an untested backup is not a reliable backup."
+    ],
+    "knowledgeCheck": {
+      "question": "Why must at least one backup copy be offline or immutable to defend against modern ransomware?",
+      "options": [
+        "Ransomware actively searches for and encrypts or deletes connected network and cloud-synced backups",
+        "Offline backups compress files faster than online drives",
+        "Immutable backups automatically decrypt ransomware payloads without keys"
+      ],
+      "correctIndex": 0,
+      "explanation": "Modern ransomware specifically targets mounted network shares and writable backups; offline or immutable copies remain untouchable."
+    }
+  },
+  {
+    "id": "l2_c4",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "title": "Spyware, Keyloggers & Infostealers",
+    "concept": "Detecting Covert Surveillance Malware",
+    "infographic": "spyware_radar",
+    "explanation": "Spyware operates silently in the background to monitor user activity, capture keystrokes (keyloggers), take screenshots, hijack webcams, or exfiltrate browser session tokens and saved passwords. Because spyware avoids crashing the system, victims may remain unaware for months.",
+    "realWorldExample": "A malicious browser extension posing as a 'dark mode PDF reader' quietly exfiltrated active OAuth session cookies from student accounts, bypassing login prompts completely.",
+    "bestPractices": [
+      "Audit installed browser extensions and mobile app permissions regularly; remove unneeded ones.",
+      "Monitor startup processes and unusual outbound network connections.",
+      "Keep endpoint protection active with real-time behavioural scanning enabled."
+    ],
+    "knowledgeCheck": {
+      "question": "Why is spyware often harder for casual users to notice than ransomware?",
+      "options": [
+        "Spyware intentionally operates stealthily in the background without locking screens or demanding payment",
+        "Spyware only runs when the computer is completely powered off",
+        "Spyware plays loud warning sirens whenever it starts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unlike noisy ransomware, spyware relies on stealth to continuously harvest keystrokes, credentials, and private data undetected."
+    }
+  },
+  {
+    "id": "l2_c5",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "title": "Antivirus, EDR & Security Patching",
+    "concept": "Layered Endpoint Protection",
+    "infographic": "patch_edr",
+    "explanation": "Modern Antivirus and Endpoint Detection & Response (EDR) tools combine signature databases (known malware hashes) with heuristic and behavioural analysis (detecting suspicious actions like mass file encryption). Pairing EDR with rapid security patching shrinks the attacker's window of opportunity.",
+    "realWorldExample": "Even when a brand-new zero-day payload lacked a known virus signature, an EDR agent halted the attack automatically after spotting a Word macro spawning an obfuscated PowerShell command.",
+    "bestPractices": [
+      "Enable automatic security updates for your OS, browsers, PDF readers, and development frameworks.",
+      "Keep real-time antivirus/EDR protection turned on — never disable it to run untrusted files.",
+      "Disable Office macros from the internet by default."
+    ],
+    "knowledgeCheck": {
+      "question": "How can modern EDR/antivirus software detect a brand-new malware variant whose file hash has never been seen before?",
+      "options": [
+        "Through heuristic and behavioural analysis that flags suspicious process activity in real time",
+        "By blocking all internet traffic permanently",
+        "It cannot — modern security tools rely exclusively on exact filename matching"
+      ],
+      "correctIndex": 0,
+      "explanation": "Behavioural and heuristic engines inspect what a program actually does (e.g., injecting into system processes or rapidly encrypting files), catching unknown threats."
+    }
+  },
+  {
+    "id": "l3_c1",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "title": "Anatomy of a Phishing Email",
+    "concept": "Spotting Red Flags Before Clicking",
+    "infographic": "phishing_anatomy",
+    "explanation": "Phishing emails impersonate trusted brands, IT helpdesks, or university staff to harvest credentials or deliver malware. Classic warning signs include mismatched sender domains, generic greetings, artificial urgency ('Account suspended in 2 hours!'), disguised hyperlink destinations, and unexpected attachments.",
+    "realWorldExample": "Students received an email titled 'URGENT: Tuition Refund Action Required' from support@campus-portal-verify.net instead of the real .edu domain. Hovering over the button revealed a credential-harvesting form hosted on a compromised blog.",
+    "bestPractices": [
+      "Inspect the actual sender domain (after the '@'), not just the easily spoofed display name.",
+      "Hover over links (or long-press on mobile) to inspect the true destination URL before clicking.",
+      "Navigate independently to official websites via bookmarks instead of clicking email login links."
+    ],
+    "knowledgeCheck": {
+      "question": "Which detail is the MOST reliable clue when checking if an email claiming to be from IT Helpdesk is spoofed?",
+      "options": [
+        "The email includes the university's colour logo in the header",
+        "The actual sender domain and hyperlink destination do not match the organisation's official domain",
+        "The email was sent during business hours"
+      ],
+      "correctIndex": 1,
+      "explanation": "Logos and display names are trivial to copy; inspecting the true sender domain, authentication headers, and link target URLs reveals spoofing."
+    }
+  },
+  {
+    "id": "l3_c2",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "title": "URL Inspection & Lookalike Domains",
+    "concept": "Reading Domains from Right to Left",
+    "infographic": "url_anatomy",
+    "explanation": "Attackers abuse subdomains and typosquatting to trick hurried readers. In `https://login.university.edu.account-verify.co/auth`, the true registered domain is `account-verify.co` — NOT `university.edu`! Remember also that a green HTTPS padlock only means the connection is encrypted, NOT that the site is legitimate.",
+    "realWorldExample": "Attackers registered `paypa1-security-check.com` with a valid free TLS certificate so the browser displayed the HTTPS padlock, fooling victims who equated HTTPS with trustworthiness.",
+    "bestPractices": [
+      "Read the root domain immediately to the left of the first single `/` (e.g., `example.com`).",
+      "Watch for homoglyphs and character swaps (`rn` for `m`, `1` for `l`, `0` for `O`).",
+      "Never assume an HTTPS padlock guarantees a website is authentic — phishing sites use HTTPS too."
+    ],
+    "knowledgeCheck": {
+      "question": "In the URL `https://secure.bank.com.verify-alert.net/login`, who actually owns the domain you are visiting?",
+      "options": [
+        "bank.com",
+        "verify-alert.net",
+        "secure.bank"
+      ],
+      "correctIndex": 1,
+      "explanation": "The registered domain sits immediately before the path slash: `verify-alert.net`. Everything before it (`secure.bank.com`) is just an attacker-controlled subdomain."
+    }
+  },
+  {
+    "id": "l3_c3",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "title": "Social Engineering Psychology",
+    "concept": "Hacking Human Trust Instead of Code",
+    "infographic": "social_triggers",
+    "explanation": "Social engineering exploits cognitive shortcuts — Authority (pretending to be a dean or CEO), Urgency (imposing tight deadlines), Fear (threatening legal or account penalties), Scarcity (limited prizes), and Reciprocity. Attackers craft emotional pressure to bypass critical thinking.",
+    "realWorldExample": "In a Business Email Compromise (BEC) scam, an attacker impersonated a company CFO messaging a junior accountant at 4:55 PM on Friday demanding an 'urgent confidential wire transfer before the deadline'.",
+    "bestPractices": [
+      "Pause whenever any message creates panic, secrecy, or artificial time pressure.",
+      "Verify unusual requests involving money, credentials, or sensitive data via an independent phone number or official channel.",
+      "Remember that legitimate IT support will NEVER ask for your password or MFA one-time code."
+    ],
+    "knowledgeCheck": {
+      "question": "Why do social engineers frequently inject extreme urgency ('Respond in 15 minutes or lose access!') into messages?",
+      "options": [
+        "To trigger emotional panic so victims skip normal verification checks",
+        "Because email servers delete messages older than 15 minutes",
+        "To improve the email's spam-filter deliverability score"
+      ],
+      "correctIndex": 0,
+      "explanation": "Artificial urgency short-circuits analytical scrutiny, pushing targets to click or comply before verifying the request."
+    }
+  },
+  {
+    "id": "l3_c4",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "title": "Spear Phishing, Smishing & Vishing",
+    "concept": "Multi-Channel Deception Beyond Email",
+    "infographic": "multi_channel_phish",
+    "explanation": "Phishing is not limited to generic bulk emails. Spear phishing targets specific individuals using details scraped from LinkedIn or social media; Smishing uses deceptive SMS texts (fake parcel fees); Vishing uses phone calls or AI voice clones; and Quishing embeds malicious links inside QR codes.",
+    "realWorldExample": "An employee received an SMS claiming a courier couldn't deliver a package and needed a $2 redelivery fee. The linked page harvested both their credit card and SMS MFA codes in real time.",
+    "bestPractices": [
+      "Limit sensitive personal and workplace details posted publicly on social media.",
+      "Preview QR code URLs before opening them and avoid scanning unsolicited posters or stickers.",
+      "Hang up on unexpected callers demanding account codes and call the official number on the back of your card or corporate directory."
+    ],
+    "knowledgeCheck": {
+      "question": "What makes spear phishing significantly more dangerous than mass generic phishing?",
+      "options": [
+        "It uses tailored personal or organisational context to appear highly credible to a specific target",
+        "It does not require any network connection to reach the victim",
+        "It automatically repairs damaged hard drives"
+      ],
+      "correctIndex": 0,
+      "explanation": "Spear phishing incorporates researched details (colleague names, projects, roles) to dramatically raise victim trust and click-through rates."
+    }
+  },
+  {
+    "id": "l3_c5",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "title": "Safe Response & Incident Reporting",
+    "concept": "What to Do When Phishing Strikes",
+    "infographic": "phish_response",
+    "explanation": "Spotting a phishing attempt is only half the mission — reporting it protects everyone else in the organisation. Security teams can block the sender domain, purge the campaign from other inboxes, and update email gateways. And if you accidentally clicked or entered a password, reporting immediately minimises damage.",
+    "realWorldExample": "After one student promptly used the 'Report Phish' button on a fake scholarship form, IT Security blocked the malicious URL campus-wide within 8 minutes, shielding 12,000 peers.",
+    "bestPractices": [
+      "Do not reply to, click links in, or open attachments from suspected phishing messages.",
+      "Report suspicious emails immediately using your organisation's official security reporting channel.",
+      "If you accidentally submitted credentials, change the password immediately, revoke active sessions, and alert IT Security right away."
+    ],
+    "knowledgeCheck": {
+      "question": "You accidentally typed your university password into a page you now realise was a phishing site. What should you do FIRST?",
+      "options": [
+        "Say nothing and hope the attacker ignores your account",
+        "Immediately change your password (and anywhere else it was reused), check MFA/sessions, and notify IT Security",
+        "Reply to the phishing email asking them to delete your password"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fast containment — rotating the compromised password, terminating active sessions, and notifying IT Security — stops attackers before they pivot."
+    }
+  },
+  {
+    "id": "l4_c1",
+    "levelId": 4,
+    "topic": "Network Security",
+    "title": "Firewalls & Network Segmentation",
+    "concept": "Filtering Traffic at Network Boundaries",
+    "infographic": "firewall_rules",
+    "explanation": "A firewall enforces security rules that inspect incoming and outgoing network traffic based on IP addresses, ports, protocols, and application context (Next-Generation Firewalls). Pairing firewalls with network segmentation (VLANs, DMZs) restricts lateral movement if one host is compromised.",
+    "realWorldExample": "During a retail network intrusion, strict internal firewall rules separated the guest Wi-Fi VLAN from the point-of-sale payment subnet, preventing attackers on guest Wi-Fi from ever reaching cardholder servers.",
+    "bestPractices": [
+      "Apply a 'Default Deny' policy: block everything not explicitly required for business or application operation.",
+      "Enable host-based firewalls on laptops and servers in addition to perimeter firewalls.",
+      "Isolate IoT devices and guest networks onto separate segmented VLANs."
+    ],
+    "knowledgeCheck": {
+      "question": "What does the 'Default Deny' principle mean when configuring firewall rules?",
+      "options": [
+        "Block all traffic by default and explicitly allow only authorised ports, protocols, and destinations",
+        "Allow all traffic unless a user manually reports an attack",
+        "Shut down the firewall whenever network traffic spikes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Default Deny (whitelisting) minimises the attack surface by permitting only explicitly needed communication."
+    }
+  },
+  {
+    "id": "l4_c2",
+    "levelId": 4,
+    "topic": "Network Security",
+    "title": "Encryption: Symmetric vs. Asymmetric",
+    "concept": "Protecting Data Confidentiality & Integrity",
+    "infographic": "encryption_keys",
+    "explanation": "Encryption scrambles readable plaintext into unreadable ciphertext using mathematical keys. Symmetric encryption (like AES-256) uses one shared secret key and is blazingly fast for bulk data. Asymmetric encryption (like RSA or Elliptic Curve) uses a public/private key pair to exchange keys safely and create digital signatures.",
+    "realWorldExample": "When you open an HTTPS banking site, TLS uses asymmetric cryptography during the handshake to authenticate the server and agree on a session key, then switches to fast symmetric AES-GCM encryption for the rest of your session.",
+    "bestPractices": [
+      "Use proven, modern standards (AES-256-GCM, ChaCha20-Poly1305, TLS 1.3) — never invent custom encryption.",
+      "Protect both Data in Transit (TLS/SSH) and Data at Rest (full-disk encryption like BitLocker/FileVault).",
+      "Keep private cryptographic keys strictly confidential and rotate them according to policy."
+    ],
+    "knowledgeCheck": {
+      "question": "Why does HTTPS (TLS) combine BOTH asymmetric and symmetric encryption?",
+      "options": [
+        "Asymmetric crypto safely exchanges keys/authenticates identity, while symmetric crypto rapidly encrypts bulk data",
+        "Symmetric encryption only works on images while asymmetric only works on text",
+        "Using both eliminates the need for digital certificates"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hybrid cryptography gets the best of both worlds: secure key exchange via public-key crypto and high-speed bulk encryption via symmetric ciphers."
+    }
+  },
+  {
+    "id": "l4_c3",
+    "levelId": 4,
+    "topic": "Network Security",
+    "title": "Virtual Private Networks (VPNs)",
+    "concept": "Creating Encrypted Tunnels Over Untrusted Networks",
+    "infographic": "vpn_tunnel",
+    "explanation": "A VPN creates an encrypted tunnel between your device and a trusted VPN gateway using protocols like WireGuard or IPSec. This protects your traffic from local eavesdroppers on untrusted networks and allows remote staff to access private internal corporate resources safely.",
+    "realWorldExample": "A remote systems administrator connected to an airport lounge Wi-Fi enabled the corporate WireGuard VPN before accessing internal cloud dashboards, shielding DNS lookups and internal API calls from local packet sniffers.",
+    "bestPractices": [
+      "Use an organisation-managed or reputable, independently audited VPN on untrusted public networks.",
+      "Remember that a VPN encrypts traffic in transit — it does NOT make you immune to phishing or malware downloads.",
+      "Prefer modern VPN protocols (WireGuard, OpenVPN, IKEv2) over obsolete PPTP."
+    ],
+    "knowledgeCheck": {
+      "question": "What protection does a VPN provide when you connect through a public cafe Wi-Fi hotspot?",
+      "options": [
+        "It encrypts traffic between your device and the VPN server, shielding it from local network eavesdroppers",
+        "It prevents malware from executing if you download an infected file",
+        "It replaces the need for strong passwords on websites"
+      ],
+      "correctIndex": 0,
+      "explanation": "A VPN protects data in transit across untrusted local networks via an encrypted tunnel, though endpoint hygiene and phishing vigilance remain essential."
+    }
+  },
+  {
+    "id": "l4_c4",
+    "levelId": 4,
+    "topic": "Network Security",
+    "title": "Risks of Unsecured & Rogue Networks",
+    "concept": "Defending Against Evil Twins & MitM Attacks",
+    "infographic": "rogue_wifi",
+    "explanation": "Open public Wi-Fi networks lack wireless link encryption and expose users to Man-in-the-Middle (MitM) eavesdropping, ARP spoofing, and 'Evil Twin' attacks — where an attacker broadcasts a fake hotspot named 'Free_Airport_WiFi' to intercept traffic or serve fake captive-portal login pages.",
+    "realWorldExample": "At a tech conference, a security demonstration showed how a $40 rogue access point named 'Conference_Guest_5G' attracted dozens of phones with auto-join enabled within minutes.",
+    "bestPractices": [
+      "Disable 'Auto-Join' for open public Wi-Fi networks on phones and laptops.",
+      "Use your mobile cellular hotspot for sensitive banking or administrative tasks when travelling.",
+      "Verify HTTPS/TLS everywhere and never bypass browser certificate warnings on public Wi-Fi."
+    ],
+    "knowledgeCheck": {
+      "question": "What is an 'Evil Twin' attack in wireless networking?",
+      "options": [
+        "A fraudulent Wi-Fi access point imitating a legitimate hotspot name to intercept victim traffic",
+        "Installing two identical Wi-Fi routers to boost home signal strength",
+        "Using WPA3 encryption on both 2.4 GHz and 5 GHz bands"
+      ],
+      "correctIndex": 0,
+      "explanation": "An Evil Twin mimics a trusted SSID so unsuspecting devices connect through the attacker's hotspot, enabling traffic interception and credential capture."
+    }
+  },
+  {
+    "id": "l4_c5",
+    "levelId": 4,
+    "topic": "Network Security",
+    "title": "Zero Trust & Secure Network Hygiene",
+    "concept": "Never Trust, Always Verify",
+    "infographic": "zero_trust",
+    "explanation": "Traditional 'castle-and-moat' security assumed everything inside the office network was safe. Modern Zero Trust architecture assumes breach: every user, device, and API request must be continuously authenticated, authorised with least privilege, and encrypted — whether inside or outside the perimeter.",
+    "realWorldExample": "When an attacker compromised a contractor's laptop inside an office building, Zero Trust micro-segmentation and device posture checks blocked them from accessing production databases.",
+    "bestPractices": [
+      "Secure home/office routers: change default admin passwords, use WPA3, and disable WPS.",
+      "Apply Principle of Least Privilege to user roles, firewall ports, and cloud IAM policies.",
+      "Monitor network logs for anomalous traffic spikes, port scans, or unusual outbound data transfers."
+    ],
+    "knowledgeCheck": {
+      "question": "Which statement accurately summarises the core principle of Zero Trust network architecture?",
+      "options": [
+        "Never implicitly trust any user or device based solely on network location; continuously verify every access request",
+        "Trust all devices plugged into internal office Ethernet ports without authentication",
+        "Eliminate all passwords and rely strictly on MAC address filtering"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zero Trust removes implicit trust based on perimeter location, enforcing continuous authentication, authorisation, and least privilege."
+    }
+  },
+  {
+    "id": "l5_c1",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "title": "Incident Response Lifecycle (NIST)",
+    "concept": "Structured Action During a Cyber Crisis",
+    "infographic": "ir_lifecycle",
+    "explanation": "Effective incident response follows four repeatable NIST phases: (1) Preparation (playbooks, backups, logging), (2) Detection & Analysis (triage alerts, confirm scope), (3) Containment, Eradication & Recovery (isolate infected hosts, remove persistence, restore cleanly), and (4) Post-Incident Activity (root cause & lessons learned).",
+    "realWorldExample": "A fintech SOC spotted anomalous midnight database queries, executed their pre-rehearsed containment playbook to revoke compromised API keys within 6 minutes, and prevented customer data exfiltration.",
+    "bestPractices": [
+      "Prepare incident contact lists, playbooks, and tested backups BEFORE an attack happens.",
+      "Contain first (isolate affected endpoints from the network) rather than immediately powering off volatile RAM evidence.",
+      "Conduct blameless post-incident reviews to fix root causes permanently."
+    ],
+    "knowledgeCheck": {
+      "question": "During an active ransomware outbreak on a single office workstation, what is the most urgent immediate Containment step?",
+      "options": [
+        "Isolate the infected machine from the network (disconnect Ethernet/Wi-Fi or EDR quarantine) to stop lateral spread",
+        "Email the entire company attaching a copy of the suspicious file to warn them",
+        "Format the backup server immediately"
+      ],
+      "correctIndex": 0,
+      "explanation": "Network isolation stops ransomware or worms from propagating to shared drives and neighbouring hosts while preserving forensic evidence."
+    }
+  },
+  {
+    "id": "l5_c2",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "title": "Defense in Depth",
+    "concept": "Why No Single Security Control Is Enough",
+    "infographic": "defense_in_depth",
+    "explanation": "Defense in Depth layers independent technical, administrative, and physical controls (awareness training + email filtering + MFA + EDR + firewalls + encryption + offline backups). If an attacker bypasses one layer, subsequent layers still detect, slow, or stop the intrusion.",
+    "realWorldExample": "Even though a sophisticated spear-phishing email slipped past an email filter and tricked a user into entering their password, hardware FIDO2 MFA blocked the login and SOC alerts locked the account.",
+    "bestPractices": [
+      "Never rely on a single control (like 'just an antivirus' or 'just a firewall') to protect critical assets.",
+      "Combine preventive (MFA, patching), detective (SIEM logs, IDS), and corrective (backups, IR playbooks) controls.",
+      "Continuously test layers through vulnerability scanning and tabletop exercises."
+    ],
+    "knowledgeCheck": {
+      "question": "What is the main advantage of implementing a Defense-in-Depth strategy?",
+      "options": [
+        "If one security control fails or is bypassed, multiple independent layers remain to detect or stop the attack",
+        "It eliminates the need to install software updates",
+        "It guarantees 100% immunity with zero monitoring required"
+      ],
+      "correctIndex": 0,
+      "explanation": "Layered controls eliminate single points of failure so one human error or unpatched flaw does not lead to total compromise."
+    }
+  },
+  {
+    "id": "l5_c3",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "title": "Evidence Preservation & Forensic Triage",
+    "concept": "Understanding What Happened Before Wiping",
+    "infographic": "forensic_triage",
+    "explanation": "During an incident, rushing to reboot or format an infected server can destroy volatile memory (RAM), active network connections, and logs needed to find how the attacker entered. Preserving logs and volatile artefacts helps identify persistence mechanisms so the attacker doesn't walk straight back in.",
+    "realWorldExample": "By capturing volatile memory and firewall logs before rebuilding a breached web server, investigators discovered a hidden cron-job backdoor and patched the vulnerable plugin across 20 other servers.",
+    "bestPractices": [
+      "Centralise immutable logs (SIEM) off-host so attackers cannot erase their own tracks.",
+      "Document timestamps, actions taken, and indicators of compromise (IPs, file hashes, accounts) cleanly.",
+      "Eradicate root causes and attacker persistence before bringing systems back online."
+    ],
+    "knowledgeCheck": {
+      "question": "Why should incident responders avoid immediately wiping an infected server without collecting logs or identifying the entry point?",
+      "options": [
+        "Without finding the root cause and persistence mechanism, the attacker can simply re-compromise the rebuilt server",
+        "Wiping a server automatically pays the attacker's ransom",
+        "Logs are only useful after the server has been thrown away"
+      ],
+      "correctIndex": 0,
+      "explanation": "Root-cause analysis ensures the original vulnerability is patched and hidden backdoors are removed before recovery."
+    }
+  },
+  {
+    "id": "l5_c4",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "title": "Supply-Chain & Third-Party Risk",
+    "concept": "Securing Dependencies & Vendor Access",
+    "infographic": "supply_chain",
+    "explanation": "Modern IT systems depend heavily on open-source packages, CI/CD pipelines, and SaaS vendors. Attackers increasingly target a single trusted dependency or vendor account to reach thousands of downstream organisations at once (software supply-chain attacks).",
+    "realWorldExample": "A typosquatted open-source package named `reqeusts-helper` mimicked a popular library and exfiltrated cloud environment variables whenever developers ran `install` scripts.",
+    "bestPractices": [
+      "Double-check package names, maintainers, and lockfiles before adding third-party dependencies.",
+      "Run automated dependency vulnerability scanners (SCA) and maintain a Software Bill of Materials (SBOM).",
+      "Grant third-party vendors least-privilege, time-bound access with MFA enforced."
+    ],
+    "knowledgeCheck": {
+      "question": "What is 'typosquatting' in software supply-chain security?",
+      "options": [
+        "Publishing a malicious package with a name slightly misspelled from a popular legitimate library to trick developers",
+        "Writing clean comments inside source code repositories",
+        "Encrypting source code with two different keys"
+      ],
+      "correctIndex": 0,
+      "explanation": "Attackers register lookalike package names hoping a developer mistypes an install command and executes malicious code."
+    }
+  },
+  {
+    "id": "l5_c5",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "title": "Cyber Resilience & Security Culture",
+    "concept": "Becoming a Proactive Cybersecurity Champion",
+    "infographic": "cyber_champion",
+    "explanation": "Technology alone cannot secure a digital organisation. True cyber resilience blends technical architecture with a proactive security culture — where everyone reports suspicious events without fear, applies secure-by-design habits, verifies anomalies, and continuously updates their knowledge as threats evolve.",
+    "realWorldExample": "Organisations that run regular phishing simulations paired with supportive, blame-free coaching reduce click rates from over 30% to under 3% while multiplying early threat reporting.",
+    "bestPractices": [
+      "Treat security as a shared responsibility across developers, IT operations, and end users.",
+      "Encourage fast, blame-free reporting of near-misses and suspected incidents.",
+      "Commit to lifelong learning: follow threat advisories (CISA, CERT, OWASP) and practise regularly."
+    ],
+    "knowledgeCheck": {
+      "question": "Why is a blame-free incident reporting culture critical for an organisation's cybersecurity posture?",
+      "options": [
+        "Employees report mistakes or suspicious clicks immediately, giving security teams precious minutes to contain threats",
+        "It removes the need for firewalls and antivirus software",
+        "It lets attackers know which employees to avoid"
+      ],
+      "correctIndex": 0,
+      "explanation": "When people fear punishment, they hide accidental clicks — giving attackers hours or days to escalate. Blame-free reporting speeds containment dramatically."
+    }
+  }
+]

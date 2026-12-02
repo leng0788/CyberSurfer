@@ -1,0 +1,54 @@
+[
+  {
+    "id": "nova",
+    "name": "Cyan Ranger Nova",
+    "role": "Identity & Access Cyber Ranger",
+    "bio": "Lead Cyber Ranger equipped with a V-crest helmet, flowing cyan hero cape, and a glowing Photon Energy Saber.",
+    "primaryColor": "#00e5ff",
+    "secondaryColor": "#162447",
+    "accentColor": "#7c4dff",
+    "hairColor": "#1b2038",
+    "hairStyle": "helmet",
+    "unlockCost": 0,
+    "unlockHint": "Available from the start"
+  },
+  {
+    "id": "rex",
+    "name": "Red Ranger Rex",
+    "role": "Malware Hunter Cyber Ranger",
+    "bio": "Crimson-armored Ranger sporting a horned visor helmet, blazing scarlet cape, and an Inferno Power Battle-Axe.",
+    "primaryColor": "#ff2a55",
+    "secondaryColor": "#23192d",
+    "accentColor": "#ffab00",
+    "hairColor": "#18181f",
+    "hairStyle": "helmet",
+    "unlockCost": 180,
+    "unlockHint": "Unlock with 180 Coins"
+  },
+  {
+    "id": "vex",
+    "name": "Violet Ranger Vex",
+    "role": "Anti-Phishing Cyber Ranger",
+    "bio": "High-agility Ranger with a winged helmet crest, flowing nebula-purple cape, and dual-wielded Pulse Energy Daggers.",
+    "primaryColor": "#d500f9",
+    "secondaryColor": "#1b1438",
+    "accentColor": "#00e5ff",
+    "hairColor": "#2c1654",
+    "hairStyle": "helmet",
+    "unlockCost": 320,
+    "unlockHint": "Unlock with 320 Coins"
+  },
+  {
+    "id": "aria",
+    "name": "Emerald Ranger Aria",
+    "role": "Zero-Trust Cyber Ranger",
+    "bio": "Elite Fortress Ranger crowned with a golden helmet crest, emerald-gold cape, forearm holo-buckler, and an Aegis Energy Spear.",
+    "primaryColor": "#00e676",
+    "secondaryColor": "#0d2b2a",
+    "accentColor": "#ffd740",
+    "hairColor": "#102826",
+    "hairStyle": "helmet",
+    "unlockCost": 480,
+    "unlockHint": "Unlock with 480 Coins"
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "id": 1,
+    "code": "MISSION 01",
+    "name": "Cyber City",
+    "subtitle": "Password Security & Authentication",
+    "topic": "Password Security",
+    "description": "Navigate the neon skyline of Cyber City while defending identity vaults from credential-stuffing attacks by ShadowNet Syndicate.",
+    "objectives": [
+      "Identify strong versus weak passwords using length, uniqueness, and unpredictability.",
+      "Understand how multi-factor authentication (MFA) stops compromised-password breaches.",
+      "Recognise the operational and security benefits of modern password managers."
+    ],
+    "baseSpeed": 19,
+    "maxSpeed": 29,
+    "rewardCoins": 200,
+    "rewardXP": 350,
+    "theme": {
+      "skyColor": "#050b1d",
+      "fogColor": "#071430",
+      "trackColor": "#0b1733",
+      "primaryNeon": "#00e5ff",
+      "secondaryNeon": "#7c4dff",
+      "dangerNeon": "#ff2a6d",
+      "buildingColor": "#0e1d40"
+    }
+  },
+  {
+    "id": 2,
+    "code": "MISSION 02",
+    "name": "Malware Zone",
+    "subtitle": "Malicious Software & Endpoint Defense",
+    "topic": "Malware Defense",
+    "description": "Infiltrate a quarantined subnet overrun by self-replicating worms, stealth Trojans, spyware, and ransomware payloads.",
+    "objectives": [
+      "Differentiate viruses, worms, Trojans, spyware, and ransomware by behaviour and propagation.",
+      "Identify common malware infection vectors such as malicious macros and unpatched software.",
+      "Understand the role of antivirus/EDR engines and timely security patching."
+    ],
+    "baseSpeed": 21,
+    "maxSpeed": 32,
+    "rewardCoins": 260,
+    "rewardXP": 450,
+    "theme": {
+      "skyColor": "#16050b",
+      "fogColor": "#240814",
+      "trackColor": "#1d0c16",
+      "primaryNeon": "#ff2a5f",
+      "secondaryNeon": "#ff9100",
+      "dangerNeon": "#ff1744",
+      "buildingColor": "#280f1c"
+    }
+  },
+  {
+    "id": 3,
+    "code": "MISSION 03",
+    "name": "Phishing District",
+    "subtitle": "Social Engineering & Fraud Detection",
+    "topic": "Phishing & Social Engineering",
+    "description": "Race through a high-traffic digital communications grid flooded with spoofed domains, spear-phishing lures, and fake login portals.",
+    "objectives": [
+      "Spot indicators of phishing emails, spoofed sender addresses, and fraudulent lookalike URLs.",
+      "Recognise psychological social engineering triggers including urgency, authority, and fear.",
+      "Apply safe verification and incident-reporting steps when confronting suspicious messages."
+    ],
+    "baseSpeed": 22,
+    "maxSpeed": 33,
+    "rewardCoins": 320,
+    "rewardXP": 550,
+    "theme": {
+      "skyColor": "#120724",
+      "fogColor": "#1d0c38",
+      "trackColor": "#160f2e",
+      "primaryNeon": "#d500f9",
+      "secondaryNeon": "#ffab00",
+      "dangerNeon": "#ff3d00",
+      "buildingColor": "#1f123f"
+    }
+  },
+  {
+    "id": 4,
+    "code": "MISSION 04",
+    "name": "Network Fortress",
+    "subtitle": "Firewalls, Encryption & Secure Transport",
+    "topic": "Network Security",
+    "description": "Defend the core futuristic data centre by routing safely through firewall gates, encrypting sensitive traffic, and neutralizing eavesdroppers.",
+    "objectives": [
+      "Understand packet filtering, stateful firewalls, and network segmentation.",
+      "Distinguish symmetric and asymmetric encryption and why TLS protects data in transit.",
+      "Explain how VPNs mitigate risks on untrusted public Wi-Fi networks."
+    ],
+    "baseSpeed": 23,
+    "maxSpeed": 35,
+    "rewardCoins": 380,
+    "rewardXP": 650,
+    "theme": {
+      "skyColor": "#04161a",
+      "fogColor": "#06252b",
+      "trackColor": "#092128",
+      "primaryNeon": "#00e676",
+      "secondaryNeon": "#00e5ff",
+      "dangerNeon": "#ff3d71",
+      "buildingColor": "#0c2b33"
+    }
+  },
+  {
+    "id": 5,
+    "code": "FINAL MISSION",
+    "name": "Final Cyber Battle",
+    "subtitle": "Integrated Defense & Incident Response",
+    "topic": "Incident Response",
+    "description": "Confront the ShadowNet Overlord inside the Digital Fortress. Synthesise all cybersecurity domains and execute rapid incident response decisions!",
+    "objectives": [
+      "Synthesise password, malware, phishing, and network defense concepts under pressure.",
+      "Follow structured incident response phases: containment, eradication, recovery, and lessons learned.",
+      "Evaluate realistic enterprise security scenarios to minimise organisational impact."
+    ],
+    "baseSpeed": 24,
+    "maxSpeed": 37,
+    "rewardCoins": 500,
+    "rewardXP": 1000,
+    "hasBoss": true,
+    "theme": {
+      "skyColor": "#0a0814",
+      "fogColor": "#190c26",
+      "trackColor": "#151126",
+      "primaryNeon": "#ffb300",
+      "secondaryNeon": "#00e5ff",
+      "dangerNeon": "#ff1744",
+      "buildingColor": "#1e1633"
+    }
+  }
+]

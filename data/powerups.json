@@ -1,0 +1,51 @@
+[
+  {
+    "id": "firewall_shield",
+    "name": "Firewall Shield",
+    "color": "#00e5ff",
+    "gameplayEffect": "Absorbs 1 obstacle collision or wrong decision-gate hit.",
+    "educationalNote": "Represents how a network or host firewall inspects and blocks unauthorized traffic before it reaches critical systems. (Simplified game metaphor for layered perimeter defense.)"
+  },
+  {
+    "id": "antivirus_blast",
+    "name": "Antivirus Blast",
+    "color": "#ff3d71",
+    "gameplayEffect": "Emits a shockwave that clears nearby obstacles ahead.",
+    "educationalNote": "Represents endpoint antivirus/EDR software detecting, quarantining, and neutralising active malware threats. (Simplified game metaphor; real AV relies on signatures, heuristics, and behavioural telemetry.)"
+  },
+  {
+    "id": "coin_magnet",
+    "name": "Coin Magnet",
+    "color": "#d500f9",
+    "gameplayEffect": "Automatically pulls nearby Cyber Coins and XP crystals toward you for 11s.",
+    "educationalNote": "Represents SIEM (Security Information and Event Management) log aggregation, gathering dispersed security signals into one central view. (Simplified game metaphor.)"
+  },
+  {
+    "id": "encryption_key",
+    "name": "Encryption Key",
+    "color": "#ffd740",
+    "gameplayEffect": "Unlocks a protected bonus encrypted coin & XP highway and awards bonus XP.",
+    "educationalNote": "Represents cryptographic keys that authorise access to encrypted data and verify confidentiality. (Simplified game metaphor for real cryptographic key management.)"
+  },
+  {
+    "id": "mfa_token",
+    "name": "MFA Token",
+    "color": "#40c4ff",
+    "gameplayEffect": "Adds a second independent protection layer on top of your Firewall Shield.",
+    "educationalNote": "Represents Multi-Factor Authentication requiring a second verification factor (e.g., TOTP app or FIDO2 hardware key) even if one layer fails. (Simplified game metaphor.)"
+  },
+  {
+    "id": "security_patch",
+    "name": "Security Patch",
+    "color": "#00e676",
+    "gameplayEffect": "Temporarily shields you from obstacle vulnerability hits for 10s.",
+    "educationalNote": "Represents applying timely vendor software updates to close known CVEs before attackers can exploit them. (Simplified game metaphor.)"
+  },
+  {
+    "id": "double_xp",
+    "name": "Double XP",
+    "color": "#ffab00",
+    "gameplayEffect": "Doubles all experience points earned from XP orbs and correct answers for 14s.",
+    "educationalNote": "Represents accelerated skill mastery from continuous security awareness training and threat simulation exercises. (Simplified game metaphor.)"
+  }
+]

@@ -1,0 +1,659 @@
+[
+  {
+    "id": "q1_01",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "Which of the following passwords is the strongest?",
+    "options": ["12345678", "River!Moon7#Tree", "password123"],
+    "correctIndex": 1,
+    "correctExplanation": "Great choice! 'River!Moon7#Tree' combines length (16 chars), unpredictability, and mixed character classes.",
+    "wrongExplanation": "Common patterns like '12345678' and 'password123' are the very first entries tested in automated dictionary attacks."
+  },
+  {
+    "id": "q1_02",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "Which authentication method gives the strongest phishing resistance?",
+    "options": ["SMS Text Code", "FIDO2 Security Key", "Security Question"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! FIDO2/WebAuthn keys cryptographically bind logins to the exact real domain, defeating phishing proxies.",
+    "wrongExplanation": "SMS codes can be intercepted via SIM swapping or phishing proxies, and security questions are often guessable."
+  },
+  {
+    "id": "q1_03",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "What is the safest way to manage 80+ unique online accounts?",
+    "options": ["Reuse 1 strong password", "Write on desk sticky note", "Encrypted Password Manager"],
+    "correctIndex": 2,
+    "correctExplanation": "Spot on! A zero-knowledge password manager creates and autofills unique high-entropy credentials for every site.",
+    "wrongExplanation": "Reusing passwords enables credential stuffing, and desk sticky notes expose accounts physically."
+  },
+  {
+    "id": "q1_04",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "Which password hashing algorithm should developers use in production?",
+    "options": ["Unsalted MD5", "Argon2id with Salt", "Base64 Encoding"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Argon2id is memory-hard and paired with a unique salt resists GPU cracking and rainbow tables.",
+    "wrongExplanation": "MD5 is cryptographically broken and fast to crack, while Base64 is reversible encoding — not hashing!"
+  },
+  {
+    "id": "q1_05",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "You receive an unexpected MFA push approval at 2 AM. What do you do?",
+    "options": ["Approve it quickly", "Deny & change password", "Ignore and silence phone"],
+    "correctIndex": 1,
+    "correctExplanation": "Well done! Unexpected MFA prompts mean someone already has your password — deny immediately and rotate it!",
+    "wrongExplanation": "Approving hands access to an attacker (MFA fatigue attack), and ignoring leaves a compromised password active."
+  },
+  {
+    "id": "q1_06",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "decision_gate",
+    "question": "Which passphrase best follows modern NIST SP 800-63B guidelines?",
+    "options": ["P@ss2026", "velvet-copper-falcon-orbit", "Alex1999!"],
+    "correctIndex": 1,
+    "correctExplanation": "Right! A 26-character random four-word passphrase has far higher entropy than short predictable substitutions.",
+    "wrongExplanation": "Short passwords using years or personal names ('Alex1999!', 'P@ss2026') are cracked rapidly by rule-based crackers."
+  },
+  {
+    "id": "q1_07",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "scenario",
+    "question": "A gaming site you signed up for two years ago suffers a data breach. You used the exact same email and password on your university portal. What is the safest immediate action?",
+    "options": [
+      "Wait to see if anyone logs into your university account first",
+      "Change your university password immediately to a unique strong password and enable MFA",
+      "Delete your browser history and keep the same password"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Rotating the reused credential immediately and enabling MFA blocks automated credential-stuffing bots.",
+    "wrongExplanation": "Attackers run credential-stuffing scripts within minutes of a breach; deleting browser history does not protect your account."
+  },
+  {
+    "id": "q1_08",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "true_false",
+    "question": "True or False: Adding a password plus a PIN counts as true Multi-Factor Authentication (MFA).",
+    "options": ["True", "False"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Both a password and a PIN are 'something you know', so together they are still single-factor authentication.",
+    "wrongExplanation": "True MFA requires at least two DIFFERENT factor categories (e.g., something you know + something you have or are)."
+  },
+  {
+    "id": "q1_09",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "mcq",
+    "question": "What attack uses leaked username/password pairs from one breached site to automate logins across other services?",
+    "options": ["Credential Stuffing", "SQL Injection", "ARP Poisoning", "Buffer Overflow"],
+    "correctIndex": 0,
+    "correctExplanation": "Exactly right! Credential stuffing exploits password reuse across unrelated websites at high speed.",
+    "wrongExplanation": "Credential stuffing specifically abuses breached password lists reused across multiple services."
+  },
+  {
+    "id": "q1_10",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "threat_id",
+    "question": "Threat ID: An attacker floods your phone with 15 MFA push notifications in a row hoping you tap 'Approve' out of annoyance. What is this called?",
+    "options": ["MFA Fatigue (Prompt Bombing)", "Bluejacking", "Session Fixation"],
+    "correctIndex": 0,
+    "correctExplanation": "Spot on! MFA Fatigue (prompt bombing) exploits user frustration; number-matching or FIDO2 keys defeat it.",
+    "wrongExplanation": "Repeatedly spamming MFA push requests to wear down a user is known as MFA Fatigue or Prompt Bombing."
+  },
+  {
+    "id": "q1_11",
+    "levelId": 1,
+    "topic": "Password Security",
+    "type": "mcq",
+    "question": "Why does NIST discourage mandatory arbitrary 30-day password expiration when no breach is suspected?",
+    "options": [
+      "It forces users into predictable patterns like incrementing numbers (Spring1, Spring2)",
+      "It makes password hashes incompatible with HTTPS",
+      "Passwords become stronger the older they get regardless of breaches"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Frequent forced rotation leads to weak, predictable incremental changes unless there is evidence of compromise.",
+    "wrongExplanation": "Research shows frequent arbitrary rotation encourages weaker predictable passwords; rotation should occur on suspected compromise."
+  },
+
+  {
+    "id": "q2_01",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "Which malware spreads autonomously across networks without user clicks?",
+    "options": ["Computer Worm", "Adware Banner", "Static Text File"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Worms exploit network vulnerabilities to self-replicate across machines automatically.",
+    "wrongExplanation": "Unlike viruses or Trojans, worms are standalone programs that spread over networks without human execution."
+  },
+  {
+    "id": "q2_02",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "A 'free cracked video editor' secretly installs a backdoor. What malware is this?",
+    "options": ["Trojan Horse", "Firewall Rule", "Security Patch"],
+    "correctIndex": 0,
+    "correctExplanation": "Bullseye! Trojans disguise malicious functionality inside software that looks helpful or desirable.",
+    "wrongExplanation": "Malware masquerading as legitimate software to trick users into installing it is a Trojan."
+  },
+  {
+    "id": "q2_03",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "What is the strongest defense for recovering files after ransomware hits?",
+    "options": ["Pay the ransom quickly", "Offline 3-2-1 Backups", "Disable Windows Defender"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Tested offline or immutable 3-2-1 backups let you restore cleanly without funding cybercriminals.",
+    "wrongExplanation": "Paying ransom does not guarantee decryption and funds criminals; disabling antivirus worsens exposure."
+  },
+  {
+    "id": "q2_04",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "Malware secretly records every key you type to steal passwords. What is it?",
+    "options": ["Keylogger Spyware", "Packet Router", "Load Balancer"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Keyloggers are a form of spyware designed to silently log keystrokes and steal credentials.",
+    "wrongExplanation": "Software that covertly captures keystrokes is a keylogger (a subtype of spyware)."
+  },
+  {
+    "id": "q2_05",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "A Word invoice from an unknown sender asks you to 'Enable Macros'. What should you do?",
+    "options": ["Enable macros to view it", "Block macros & verify sender", "Forward to all classmates"],
+    "correctIndex": 1,
+    "correctExplanation": "Smart defense! Malicious Office macros remain a top malware delivery vector — never enable them from untrusted sources.",
+    "wrongExplanation": "Enabling macros executes embedded scripts that can download Trojans or ransomware immediately."
+  },
+  {
+    "id": "q2_06",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "decision_gate",
+    "question": "Why are timely OS and browser security updates critical against malware?",
+    "options": ["They close known CVEs", "They slow down CPU clocks", "They remove all backups"],
+    "correctIndex": 0,
+    "correctExplanation": "Exact! Security patches remediate documented vulnerabilities (CVEs) before automated exploit kits can abuse them.",
+    "wrongExplanation": "Unpatched CVEs are the main doorway for drive-by downloads and network worms."
+  },
+  {
+    "id": "q2_07",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "scenario",
+    "question": "Your laptop displays a full-screen browser pop-up claiming 'CRITICAL VIRUS DETECTED! Call Tech Support immediately and download CleanerTool.exe.' What is the safest response?",
+    "options": [
+      "Download and run CleanerTool.exe right away",
+      "Close the browser tab/process safely, do not call or download, and run a scan with your trusted installed antivirus",
+      "Call the phone number and give them remote desktop access"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! That is classic scareware designed to trick you into installing a Trojan or granting remote access to scammers.",
+    "wrongExplanation": "Legitimate operating systems never ask you to call a random pop-up phone number or download unknown executables."
+  },
+  {
+    "id": "q2_08",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "true_false",
+    "question": "True or False: Keeping an active antivirus installed means you can safely ignore operating system security updates.",
+    "options": ["True", "False"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Antivirus is one layer, not a substitute for patching OS and software vulnerabilities.",
+    "wrongExplanation": "Even top EDR/antivirus tools can be bypassed if underlying unpatched OS vulnerabilities remain open."
+  },
+  {
+    "id": "q2_09",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "threat_id",
+    "question": "Threat ID: All files in a shared department folder suddenly gain a `.locked` extension and a `README_DECRYPT.txt` note appears demanding Bitcoin. Which threat is active?",
+    "options": ["Ransomware", "Adware", "Cookie Tracker"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Rapid file encryption plus an extortion note is the unmistakable signature of ransomware.",
+    "wrongExplanation": "Encrypting files and demanding payment for a decryption key defines ransomware."
+  },
+  {
+    "id": "q2_10",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "mcq",
+    "question": "What does 'double extortion' mean in modern ransomware operations?",
+    "options": [
+      "Encrypting files AND exfiltrating sensitive data to threaten public release if unpaid",
+      "Asking for payment in two different currencies simultaneously",
+      "Running two antivirus programs at the same time"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Spot on! Double extortion combines data theft with encryption to pressure victims even when they have backups.",
+    "wrongExplanation": "Modern ransomware groups steal sensitive files prior to encryption so they can threaten public data leaks."
+  },
+  {
+    "id": "q2_11",
+    "levelId": 2,
+    "topic": "Malware Defense",
+    "type": "mcq",
+    "question": "Which practice most effectively limits malware damage if a user's everyday workstation account is compromised?",
+    "options": [
+      "Running day-to-day tasks with a standard non-administrator account (Least Privilege)",
+      "Granting every student full Domain Administrator permissions",
+      "Storing all executables on a public USB flash drive"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Standard user accounts prevent malware from easily modifying system files or installing kernel-level persistence.",
+    "wrongExplanation": "Running daily work as an administrator gives any executed malware immediate elevated control over the OS."
+  },
+
+  {
+    "id": "q3_01",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "An email claiming to be from IT asks for your password. What do you do?",
+    "options": ["Reply with password", "Click the link inside", "Report & verify officially"],
+    "correctIndex": 2,
+    "correctExplanation": "Excellent! Legitimate IT staff never ask for passwords. Always report and verify through an official channel.",
+    "wrongExplanation": "Replying or clicking hands your credentials directly to attackers; always verify via trusted official channels."
+  },
+  {
+    "id": "q3_02",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "Which URL actually belongs to `mycampus.edu`?",
+    "options": ["mycampus.edu.verify.ru", "portal.mycampus.edu", "mycampus-edu-login.net"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Reading right to left before the path, `portal.mycampus.edu` is a real subdomain of `mycampus.edu`.",
+    "wrongExplanation": "In `mycampus.edu.verify.ru` the true domain is `verify.ru`, and `mycampus-edu-login.net` is a lookalike domain."
+  },
+  {
+    "id": "q3_03",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "A text message demands a $2 fee via a short link to release a parcel. What is this?",
+    "options": ["Smishing (SMS Phish)", "System Firmware Update", "Authorized MFA Check"],
+    "correctIndex": 0,
+    "correctExplanation": "Spot on! Fake parcel delivery texts with shortened links are a textbook Smishing scam.",
+    "wrongExplanation": "Fraudulent SMS messages trying to steal payment cards or credentials are called Smishing."
+  },
+  {
+    "id": "q3_04",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "Which attachment type poses the highest risk in an unsolicited email?",
+    "options": ["Invoice_2026.pdf.exe", "Plain README.txt", "Calendar date text"],
+    "correctIndex": 0,
+    "correctExplanation": "Good catch! Double extensions like `.pdf.exe` disguise an executable malware payload as a harmless PDF.",
+    "wrongExplanation": "Watch the LAST file extension: `.pdf.exe` is an executable Windows program, not a PDF document!"
+  },
+  {
+    "id": "q3_05",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "Does a browser's HTTPS padlock icon guarantee a website is NOT a phishing site?",
+    "options": ["Yes, 100% trustworthy", "No, only encrypted link", "Only on mobile phones"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! HTTPS only encrypts traffic in transit — attackers easily obtain free TLS certificates for fake sites.",
+    "wrongExplanation": "Over 80% of modern phishing websites use HTTPS; the padlock verifies encryption, NOT organisational honesty."
+  },
+  {
+    "id": "q3_06",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "decision_gate",
+    "question": "A caller claims to be your bank and asks for the 6-digit SMS code just sent to you.",
+    "options": ["Read the code aloud", "Hang up & call official #", "Text them your PIN too"],
+    "correctIndex": 1,
+    "correctExplanation": "Right move! That is a Vishing attack trying to bypass MFA. Hang up and dial the number on the back of your card.",
+    "wrongExplanation": "Never share one-time MFA codes over the phone — attackers trigger the SMS by logging into your account live!"
+  },
+  {
+    "id": "q3_07",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "scenario",
+    "question": "You receive an email appearing to be from your Head of Department asking you to urgently buy $500 in digital gift cards for a 'confidential guest speaker' and email the redemption codes. What should you do?",
+    "options": [
+      "Buy the gift cards right away so you don't disappoint the Head of Department",
+      "Recognise the Business Email Compromise (BEC) / authority scam, do not purchase anything, and report it to IT Security",
+      "Reply asking whether they prefer Apple or Google gift cards"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! Impersonating senior leadership + urgency + untraceable gift cards is a classic BEC social engineering scam.",
+    "wrongExplanation": "Attackers spoof executive display names to pressure victims into irreversible gift-card or wire transfers."
+  },
+  {
+    "id": "q3_08",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "true_false",
+    "question": "True or False: Hovering over a hyperlink in an email before clicking helps reveal whether the real destination matches the displayed link text.",
+    "options": ["True", "False"],
+    "correctIndex": 0,
+    "correctExplanation": "True! Email HTML can display any friendly text (like `https://bank.com`) while pointing the actual `href` to a malicious domain.",
+    "wrongExplanation": "Inspecting the actual target URL via hover (or long-press on mobile) is a core anti-phishing verification habit."
+  },
+  {
+    "id": "q3_09",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "threat_id",
+    "question": "Threat ID: Someone pastes a fraudulent QR sticker over a parking meter's payment QR code, redirecting drivers to a fake card-harvesting website. What is this attack called?",
+    "options": ["Quishing (QR Phishing)", "Tailgating", "DNS Tunneling"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Quishing hides malicious URLs inside QR codes where humans cannot visually inspect the link beforehand.",
+    "wrongExplanation": "Embedding phishing URLs inside QR codes is known as Quishing."
+  },
+  {
+    "id": "q3_10",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "mcq",
+    "question": "Which email security DNS records help receiving mail servers verify whether a sender is authorised to send on behalf of a domain?",
+    "options": ["SPF, DKIM, and DMARC", "DHCP, ARP, and ICMP", "HTML, CSS, and SVG"],
+    "correctIndex": 0,
+    "correctExplanation": "Spot on! SPF, DKIM, and DMARC work together to authenticate senders and block domain spoofing.",
+    "wrongExplanation": "Email authentication relies on SPF (authorised IPs), DKIM (cryptographic signatures), and DMARC (enforcement policy)."
+  },
+  {
+    "id": "q3_11",
+    "levelId": 3,
+    "topic": "Phishing & Social Engineering",
+    "type": "scenario",
+    "question": "A stranger carrying two boxes of coffee waits by your university's restricted server room door and smiles, asking you to hold the badge-controlled door open for them. What is the safest response?",
+    "options": [
+      "Hold the door open to be polite",
+      "Politely decline and require them to swipe their own authorised access badge or sign in at reception",
+      "Hand them your own access badge to swipe"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! This is a physical social engineering technique called tailgating/piggybacking; every entrant must authenticate.",
+    "wrongExplanation": "Tailgating exploits politeness to bypass physical access controls protecting sensitive servers and network ports."
+  },
+
+  {
+    "id": "q4_01",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "What is the primary role of a network firewall?",
+    "options": ["Filter & control traffic", "Boost Wi-Fi battery life", "Generate phishing emails"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! Firewalls inspect packets and enforce security policies to block unauthorised inbound or outbound connections.",
+    "wrongExplanation": "A firewall controls network traffic based on security rules, acting as a barrier between trusted and untrusted zones."
+  },
+  {
+    "id": "q4_02",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "Which protocol encrypts web browser traffic between client and server?",
+    "options": ["Plain HTTP (Port 80)", "HTTPS / TLS 1.3", "Unencrypted Telnet"],
+    "correctIndex": 1,
+    "correctExplanation": "Spot on! HTTPS wraps HTTP inside TLS 1.3 encryption, guaranteeing confidentiality and integrity in transit.",
+    "wrongExplanation": "Plain HTTP and Telnet transmit passwords and data in readable cleartext across the network."
+  },
+  {
+    "id": "q4_03",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "How should you safely access internal university admin portals on cafe Wi-Fi?",
+    "options": ["Use trusted VPN + HTTPS", "Disable laptop firewall", "Join open Evil Twin Wi-Fi"],
+    "correctIndex": 0,
+    "correctExplanation": "Well done! A trusted VPN tunnel plus HTTPS shields your traffic from local Wi-Fi eavesdroppers.",
+    "wrongExplanation": "Public Wi-Fi exposes unencrypted metadata and invites Man-in-the-Middle interception without VPN and TLS."
+  },
+  {
+    "id": "q4_04",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "Which algorithm is a strong modern SYMMETRIC encryption standard?",
+    "options": ["AES-256-GCM", "Plaintext ASCII", "ROT13 Cipher"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! AES-256-GCM provides fast, authenticated symmetric encryption trusted globally.",
+    "wrongExplanation": "ROT13 is a trivial letter-shift toy cipher and ASCII is unencrypted text encoding."
+  },
+  {
+    "id": "q4_05",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "Which Wi-Fi security protocol offers the strongest wireless protection today?",
+    "options": ["Open (No Password)", "WEP (Legacy)", "WPA3-Personal / Enterprise"],
+    "correctIndex": 2,
+    "correctExplanation": "Correct! WPA3 introduces Simultaneous Authentication of Equals (SAE) and forward secrecy, defeating offline dictionary attacks.",
+    "wrongExplanation": "WEP can be cracked in minutes and Open Wi-Fi leaves wireless frames unencrypted."
+  },
+  {
+    "id": "q4_06",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "decision_gate",
+    "question": "In asymmetric encryption, which key must NEVER be shared with anyone?",
+    "options": ["Your Private Key", "Your Public Key", "Website Domain Name"],
+    "correctIndex": 0,
+    "correctExplanation": "Right! Your public key is shared openly, while your private key must remain strictly secret to decrypt and sign.",
+    "wrongExplanation": "Sharing your private key breaks confidentiality and allows attackers to impersonate your digital signature."
+  },
+  {
+    "id": "q4_07",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "scenario",
+    "question": "While connected to a free hotel Wi-Fi hotspot, your browser displays a bright red warning: 'NET::ERR_CERT_AUTHORITY_INVALID — Your connection is not private' when visiting your bank. What should you do?",
+    "options": [
+      "Click 'Advanced -> Proceed anyway' to finish banking fast",
+      "Stop immediately, do NOT bypass the warning, disconnect from the Wi-Fi, and use your cellular network or VPN",
+      "Turn off your antivirus so the certificate warning disappears"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! An invalid certificate warning on public Wi-Fi is a classic indicator of an active Man-in-the-Middle interception or captive-portal hijacking.",
+    "wrongExplanation": "Bypassing TLS certificate errors allows an attacker in the middle to inspect and steal your banking credentials."
+  },
+  {
+    "id": "q4_08",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "true_false",
+    "question": "True or False: Using a VPN completely protects your computer from installing malware if you manually click and execute a malicious email attachment.",
+    "options": ["True", "False"],
+    "correctIndex": 1,
+    "correctExplanation": "Correct! A VPN encrypts network traffic in transit — it cannot stop you from voluntarily running malware on your device.",
+    "wrongExplanation": "VPNs protect data in transit over untrusted networks, not local malware execution or social engineering."
+  },
+  {
+    "id": "q4_09",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "threat_id",
+    "question": "Threat ID: An attacker silently positions their device between your laptop and the public router so they can intercept and alter unencrypted packets. What attack is this?",
+    "options": ["Man-in-the-Middle (MitM)", "Brute-Force Guessing", "Physical Theft"],
+    "correctIndex": 0,
+    "correctExplanation": "Spot on! In a Man-in-the-Middle (On-Path) attack, traffic secretly flows through the adversary's host.",
+    "wrongExplanation": "Intercepting or modifying communications between two endpoints is a Man-in-the-Middle (MitM) attack."
+  },
+  {
+    "id": "q4_10",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "mcq",
+    "question": "Why do enterprise networks place public-facing web servers inside a DMZ (Perimeter Network) separate from the internal database VLAN?",
+    "options": [
+      "To contain an external web server compromise so attackers cannot directly reach internal databases",
+      "To give public internet users direct access to internal HR file shares",
+      "To eliminate the need for TLS certificates on web servers"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! A DMZ isolates publicly reachable services from sensitive internal assets using strict firewall filtering.",
+    "wrongExplanation": "Network segmentation via a DMZ restricts lateral movement if an external-facing service is breached."
+  },
+  {
+    "id": "q4_11",
+    "levelId": 4,
+    "topic": "Network Security",
+    "type": "mcq",
+    "question": "Which remote administration protocol should replace legacy Telnet so server credentials are never transmitted in plaintext?",
+    "options": ["SSH (Secure Shell)", "FTP (File Transfer Protocol)", "HTTP/1.0"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! SSH provides strong encrypted terminal access and supports public-key authentication.",
+    "wrongExplanation": "Telnet, plain FTP, and plain HTTP send credentials in readable cleartext; SSH encrypts the entire session."
+  },
+
+  {
+    "id": "q5_01",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! Malware is spreading from Workstation-04. First Containment step?",
+    "options": ["Isolate host from network", "Email the file to everyone", "Turn off all SIEM logging"],
+    "correctIndex": 0,
+    "correctExplanation": "DIRECT HIT! Network isolation halts lateral propagation immediately while preserving volatile forensic evidence.",
+    "wrongExplanation": "Disabling logging blinds defenders, and emailing malware spreads the infection!"
+  },
+  {
+    "id": "q5_02",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! An attacker stole a developer's API key from a public Git repo. Action?",
+    "options": ["Leave key active 1 week", "Revoke, rotate & audit logs", "Only delete the README"],
+    "correctIndex": 1,
+    "correctExplanation": "COUNTER-STRIKE! Automated bots scrape GitHub secrets in seconds — immediately revoke, rotate, and audit usage logs.",
+    "wrongExplanation": "Deleting a file from a commit leaves it in Git history; exposed keys must be revoked and rotated immediately."
+  },
+  {
+    "id": "q5_03",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! Which pillar completes the CIA Triad alongside Confidentiality & Integrity?",
+    "options": ["Availability", "Anonymity", "Advertising"],
+    "correctIndex": 0,
+    "correctExplanation": "CRITICAL HIT! The CIA Triad stands for Confidentiality, Integrity, and Availability.",
+    "wrongExplanation": "Cybersecurity's foundational CIA Triad is Confidentiality, Integrity, and Availability."
+  },
+  {
+    "id": "q5_04",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! A critical zero-day CVE hits your public web server. Best immediate mitigation if no patch exists yet?",
+    "options": ["Apply WAF rule & restrict access", "Publish admin credentials", "Ignore until next year"],
+    "correctIndex": 0,
+    "correctExplanation": "SHIELD BREACHED! Virtual patching (WAF rules), disabling vulnerable features, and restricting access buy vital time until the vendor patch drops.",
+    "wrongExplanation": "When a patch is pending, compensating controls (WAF rules, network restrictions, heightened monitoring) reduce risk immediately."
+  },
+  {
+    "id": "q5_05",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! After eradicating an intrusion, what is the final NIST Incident Response phase?",
+    "options": ["Post-Incident Lessons Learned", "Delete All Backups", "Disable MFA Permanently"],
+    "correctIndex": 0,
+    "correctExplanation": "OVERLORD WEAKENED! Post-incident review captures root causes, updates playbooks, and strengthens defenses against repeat attacks.",
+    "wrongExplanation": "Closing the loop with Post-Incident Activity / Lessons Learned prevents the same vulnerability from recurring."
+  },
+  {
+    "id": "q5_06",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "decision_gate",
+    "question": "BOSS ATTACK! Which strategy layers MFA, EDR, firewalls, encryption & backups together?",
+    "options": ["Defense in Depth", "Security by Obscurity", "Single Point of Failure"],
+    "correctIndex": 0,
+    "correctExplanation": "DIRECT HIT! Defense in Depth combines overlapping independent safeguards so no single failure causes total breach.",
+    "wrongExplanation": "Hiding flaws (obscurity) fails once discovered; Defense in Depth layers independent controls."
+  },
+  {
+    "id": "q5_07",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "scenario",
+    "question": "At 3:10 AM your SIEM triggers an alert: a finance employee's account logged in from two different continents within 4 minutes ('impossible travel') and created an inbox auto-forwarding rule to an external Gmail address. What is the best coordinated response?",
+    "options": [
+      "Wait until Monday morning to ask the employee casually",
+      "Immediately revoke active sessions, reset the password, enforce MFA, remove the malicious forwarding rule, and investigate scope",
+      "Whitelist the external Gmail address so alerts stop firing"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Spot on! Impossible travel + hidden inbox forwarding rules are hallmark signs of Business Email Compromise — instant session revocation and containment are vital.",
+    "wrongExplanation": "Delaying lets attackers exfiltrate invoices and launch internal spear-phishing from a trusted corporate inbox."
+  },
+  {
+    "id": "q5_08",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "true_false",
+    "question": "True or False: In Incident Response, 'Eradication' means identifying and removing the root cause and attacker persistence before restoring systems to production.",
+    "options": ["True", "False"],
+    "correctIndex": 0,
+    "correctExplanation": "True! Restoring a system without eradicating the vulnerability or hidden backdoor allows immediate re-infection.",
+    "wrongExplanation": "Eradication eliminates malware, backdoors, and the exploited entry point prior to clean Recovery."
+  },
+  {
+    "id": "q5_09",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "threat_id",
+    "question": "Threat ID: Thousands of hijacked IoT cameras flood your university's registration server with bogus HTTPS requests until legitimate students cannot load the site. Which CIA Triad pillar is primarily targeted?",
+    "options": ["Availability (DDoS Attack)", "Confidentiality Only", "Physical Hardware Design"],
+    "correctIndex": 0,
+    "correctExplanation": "Correct! A Distributed Denial-of-Service (DDoS) attack overwhelms bandwidth or compute resources to disrupt Availability.",
+    "wrongExplanation": "DDoS attacks specifically target the Availability of legitimate services."
+  },
+  {
+    "id": "q5_10",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "mcq",
+    "question": "What is the Principle of Least Privilege in enterprise access control?",
+    "options": [
+      "Granting every user, service, and process only the minimum permissions strictly required to perform their role",
+      "Giving all IT students root access on day one for convenience",
+      "Removing all user accounts every Friday afternoon"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Exact! Least Privilege dramatically shrinks the blast radius if any single account or microservice is compromised.",
+    "wrongExplanation": "Excessive privileges turn minor compromises into full domain takeovers."
+  },
+  {
+    "id": "q5_11",
+    "levelId": 5,
+    "topic": "Incident Response",
+    "type": "scenario",
+    "question": "Before launching a new campus web app, a developer notices user-supplied search input is concatenated directly into a raw SQL query string. Which defensive fix prevents SQL Injection?",
+    "options": [
+      "Use parameterised queries (prepared statements) and strict input validation",
+      "Hide the search bar colour in CSS",
+      "Rename the database table from `users` to `users_secret`"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Excellent! Parameterised queries strictly separate SQL code from user data, eliminating SQL Injection at the root.",
+    "wrongExplanation": "Renaming tables or hiding CSS is security by obscurity; parameterised queries properly neutralise SQL injection."
+  }
+]
