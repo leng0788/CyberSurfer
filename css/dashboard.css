@@ -397,3 +397,75 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  .student-profile-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .student-profile-strip .inline-form {
+    width: 100%;
+  }
+  .student-profile-strip .cyber-input {
+    flex: 1;
+    min-width: 0;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .kpi-card {
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 0.64rem;
+  }
+  .kpi-value {
+    font-size: 1.24rem;
+  }
+  .badges-grid,
+  .library-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 9px 8px;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .lec-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lec-item-actions {
+    justify-content: flex-end;
+  }
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+  .cyber-table th,
+  .cyber-table td {
+    padding: 7px 8px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+}

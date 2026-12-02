@@ -97,10 +97,14 @@ export class CyberSurfersEngine {
     this.levelConfig = null;
     this.resetRunState();
 
-    // Graphics quality & resize
+    // Graphics quality & resize (including mobile orientation & visualViewport changes)
+    this.isPortrait = window.innerHeight > window.innerWidth;
+    this.portraitFactor = 0;
     this.applyGraphicsSettings();
     this._onResize = this._onResize.bind(this);
     window.addEventListener('resize', this._onResize);
+    window.addEventListener('orientationchange', () => setTimeout(this._onResize, 120));
+    window.visualViewport?.addEventListener('resize', this._onResize);
     this._onResize();
 
     // Main loop
@@ -175,11 +179,16 @@ export class CyberSurfersEngine {
   }
 
   _onResize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    this.camera.aspect = w / h;
-    // Slightly widen FOV on narrow portrait mobile screens so all 3 lanes stay crisp!
-    this.camera.fov = w < 640 ? 74 : 62;
+    const w = Math.max(1, window.innerWidth);
+    const h = Math.max(1, window.innerHeight);
+    const aspect = w / h;
+    this.isPortrait = h > w;
+    // Smooth 0..1 factor as aspect narrows from 0.90 (square/tablet) down to 0.45 (tall phone)
+    this.portraitFactor = Math.max(0, Math.min(1, (0.9 - aspect) / 0.45));
+
+    this.camera.aspect = aspect;
+    // Dynamically widen vertical FOV on portrait screens so all 3 lanes stay crisp and visible
+    this.camera.fov = Math.round(62 + this.portraitFactor * 16);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
   }
@@ -212,6 +221,9 @@ export class CyberSurfersEngine {
       this.menuCharSpin += dx * 0.012;
     });
     window.addEventListener('pointerup', () => {
+      this._draggingMenu = false;
+    });
+    window.addEventListener('pointercancel', () => {
       this._draggingMenu = false;
     });
   }
@@ -643,20 +655,23 @@ export class CyberSurfersEngine {
     this.character.root.rotation.y += (targetRotY - this.character.root.rotation.y) * Math.min(1, dt * 10);
 
     if (isLocker) {
-      // Shift camera target right on desktop so the 3D agent stands framed cleanly in the open left stage!
+      // Shift camera target right on desktop; frame upper stage on mobile portrait above the bottom dock!
       const isWide = window.innerWidth > 900;
       const targetCamX = isWide ? 1.18 : 0;
       const targetLookX = isWide ? 1.18 : 0;
-      const targetCamZ = isWide ? 3.85 : 4.7;
-      this.camera.position.lerp(new THREE.Vector3(targetCamX, 1.48, targetCamZ), Math.min(1, dt * 6));
-      this.camera.lookAt(targetLookX, 1.12, -2);
+      const targetCamY = isWide ? 1.48 : (this.isPortrait ? 1.42 : 1.48);
+      const targetCamZ = isWide ? 3.85 : (this.isPortrait ? 5.35 : 4.7);
+      const targetLookY = isWide ? 1.12 : (this.isPortrait ? 0.55 : 1.02);
+      this.camera.position.lerp(new THREE.Vector3(targetCamX, targetCamY, targetCamZ), Math.min(1, dt * 6));
+      this.camera.lookAt(targetLookX, targetLookY, -2);
     } else {
       // Frame the hero full-body right in center stage with wide cosmic sky above & around!
-      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * 0.65;
-      const camY = 1.52 + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.08);
-      const camZ = window.innerWidth < 680 ? 5.3 : 4.35;
+      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * (this.isPortrait ? 0.35 : 0.65);
+      const camY = (this.isPortrait ? 1.56 : 1.52) + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.07);
+      const camZ = this.isPortrait ? (5.1 + this.portraitFactor * 0.9) : (window.innerWidth < 680 ? 5.3 : 4.35);
+      const lookY = this.isPortrait ? 1.05 : 1.38;
       this.camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 5));
-      this.camera.lookAt(0, 1.38, -8);
+      this.camera.lookAt(0, lookY, -8);
     }
   }
 
@@ -854,18 +869,22 @@ export class CyberSurfersEngine {
       }
     }
 
-    // Dynamic chase camera with smooth lane tracking + shake
+    // Dynamic chase camera with smooth lane tracking + portrait-aware framing & shake
     const shakeX = this.cameraShake > 0 ? (Math.random() - 0.5) * this.cameraShake : 0;
     const shakeY = this.cameraShake > 0 ? (Math.random() - 0.5) * this.cameraShake : 0;
     if (this.cameraShake > 0) this.cameraShake = Math.max(0, this.cameraShake - dt * 1.4);
 
-    const targetCamX = this.player.x * 0.52 + shakeX;
-    const targetCamY = 4.45 + this.player.y * 0.35 + shakeY;
-    const targetCamZ = this.decisionGates.hasActiveGate() ? 9.4 : 8.0;
+    const pf = this.portraitFactor || 0;
+    const laneTrack = 0.52 + pf * 0.16;
+    const targetCamX = this.player.x * laneTrack + shakeX;
+    const targetCamY = 4.45 + pf * 0.85 + this.player.y * 0.35 + shakeY;
+    const baseCamZ = 8.0 + pf * 2.8;
+    const gateCamZ = 9.4 + pf * 2.6;
+    const targetCamZ = this.decisionGates.hasActiveGate() ? gateCamZ : baseCamZ;
     this.camera.position.x += (targetCamX - this.camera.position.x) * Math.min(1, dt * 8);
     this.camera.position.y += (targetCamY - this.camera.position.y) * Math.min(1, dt * 8);
     this.camera.position.z += (targetCamZ - this.camera.position.z) * Math.min(1, dt * 4);
-    this.camera.lookAt(this.player.x * 0.25, 1.85 + this.player.y * 0.25, -14);
+    this.camera.lookAt(this.player.x * (0.25 + pf * 0.12), 1.85 - pf * 0.25 + this.player.y * 0.25, -14);
 
     this._emitHUD();
   }

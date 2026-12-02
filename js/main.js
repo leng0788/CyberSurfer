@@ -100,6 +100,11 @@ class CyberSurfersApp {
       }
       this.engine?.handleAction(action);
     });
+
+    // Keep mobile touch controls visibility in sync on resize / orientation change
+    window.addEventListener('resize', () => {
+      this.hudUI?.updateMobileControlsVisibility(this.engine?.mode === 'playing');
+    });
   }
 
   async boot() {
