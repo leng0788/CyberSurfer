@@ -80,6 +80,7 @@ export class MenuUI {
               <span class="nav-label">
                 <strong>Level Selection</strong>
                 <small>5 Cyber Missions</small>
+                <span class="nav-short">Levels</span>
               </span>
             </button>
 
@@ -90,6 +91,7 @@ export class MenuUI {
               <span class="nav-label">
                 <strong>Characters</strong>
                 <small>Unlock &amp; Style Agents</small>
+                <span class="nav-short">Agents</span>
               </span>
             </button>
 
@@ -100,6 +102,7 @@ export class MenuUI {
               <span class="nav-label">
                 <strong>Knowledge Library</strong>
                 <small>${p.unlockedCards.length}/${contentManager.cards.length} Cards Unlocked</small>
+                <span class="nav-short">Library</span>
               </span>
             </button>
 
@@ -110,6 +113,7 @@ export class MenuUI {
               <span class="nav-label">
                 <strong>Student Dashboard</strong>
                 <small>Charts &amp; Badges</small>
+                <span class="nav-short">Stats</span>
               </span>
             </button>
 
@@ -120,6 +124,7 @@ export class MenuUI {
               <span class="nav-label">
                 <strong>Leaderboard</strong>
                 <small>Top Scores &amp; Daily</small>
+                <span class="nav-short">Ranks</span>
               </span>
             </button>
           </nav>
@@ -167,15 +172,17 @@ export class MenuUI {
         </div>
 
         <!-- Bottom Center Hero CTA Buttons (Subway Surfers Vibe!) -->
-        <footer class="lobby-bottom-cta">
+        <footer class="lobby-bottom-cta ${continueLvl <= 1 ? 'single-cta' : ''}">
           <button class="hero-play-btn play-start" data-nav="start">
             <span class="play-badge">MISSION 01 &bull; CYBER CITY</span>
             <span class="play-main">START GAME</span>
           </button>
-          <button class="hero-play-btn play-continue" data-nav="continue">
-            <span class="play-badge">LEVEL ${continueLvl} &bull; ${this._esc(continueCfg?.name || '')}</span>
-            <span class="play-main">CONTINUE MISSION</span>
-          </button>
+          ${continueLvl > 1 ? `
+            <button class="hero-play-btn play-continue" data-nav="continue">
+              <span class="play-badge">LEVEL ${continueLvl} &bull; ${this._esc(continueCfg?.name || '')}</span>
+              <span class="play-main">CONTINUE</span>
+            </button>
+          ` : ''}
         </footer>
       </div>
     `;

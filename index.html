@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/main.css" />
-  <link rel="stylesheet" href="./css/hud.css" />
-  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/main.css?v=2" />
+  <link rel="stylesheet" href="./css/hud.css?v=2" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=2" />
   <script type="importmap">
     {
       "imports": {
@@ -5905,12 +5905,16 @@ class CyberSurfersEngine {
       this.camera.lookAt(targetLookX, targetLookY, -2);
     } else {
       // Frame the hero full-body right in center stage with wide cosmic sky above & around!
-      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * (this.isPortrait ? 0.35 : 0.65);
-      const camY = (this.isPortrait ? 1.56 : 1.52) + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.07);
-      const camZ = this.isPortrait ? (5.1 + this.portraitFactor * 0.9) : (window.innerWidth < 680 ? 5.3 : 4.35);
-      const lookY = this.isPortrait ? 1.05 : 1.38;
+      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * (this.isPortrait ? 0.3 : 0.65);
+      const camY = (this.isPortrait ? 1.48 : 1.52) + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.06);
+      const camZ = this.isPortrait ? (4.55 + this.portraitFactor * 0.55) : (window.innerWidth < 680 ? 5.3 : 4.35);
       this.camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 5));
-      this.camera.lookAt(0, lookY, -8);
+      if (this.isPortrait) {
+        // Center hero cleanly in the open middle viewport above the switcher & bottom dock
+        this.camera.lookAt(0, 0.72, 0);
+      } else {
+        this.camera.lookAt(0, 1.38, -8);
+      }
     }
   }
 
@@ -6215,6 +6219,7 @@ class MenuUI {
               <span class="nav-label">
                 <strong>Level Selection</strong>
                 <small>5 Cyber Missions</small>
+                <span class="nav-short">Levels</span>
               </span>
             </button>
 
@@ -6225,6 +6230,7 @@ class MenuUI {
               <span class="nav-label">
                 <strong>Characters</strong>
                 <small>Unlock &amp; Style Agents</small>
+                <span class="nav-short">Agents</span>
               </span>
             </button>
 
@@ -6235,6 +6241,7 @@ class MenuUI {
               <span class="nav-label">
                 <strong>Knowledge Library</strong>
                 <small>${p.unlockedCards.length}/${contentManager.cards.length} Cards Unlocked</small>
+                <span class="nav-short">Library</span>
               </span>
             </button>
 
@@ -6245,6 +6252,7 @@ class MenuUI {
               <span class="nav-label">
                 <strong>Student Dashboard</strong>
                 <small>Charts &amp; Badges</small>
+                <span class="nav-short">Stats</span>
               </span>
             </button>
 
@@ -6255,6 +6263,7 @@ class MenuUI {
               <span class="nav-label">
                 <strong>Leaderboard</strong>
                 <small>Top Scores &amp; Daily</small>
+                <span class="nav-short">Ranks</span>
               </span>
             </button>
           </nav>
@@ -6302,15 +6311,17 @@ class MenuUI {
         </div>
 
         <!-- Bottom Center Hero CTA Buttons (Subway Surfers Vibe!) -->
-        <footer class="lobby-bottom-cta">
+        <footer class="lobby-bottom-cta ${continueLvl <= 1 ? 'single-cta' : ''}">
           <button class="hero-play-btn play-start" data-nav="start">
             <span class="play-badge">MISSION 01 &bull; CYBER CITY</span>
             <span class="play-main">START GAME</span>
           </button>
-          <button class="hero-play-btn play-continue" data-nav="continue">
-            <span class="play-badge">LEVEL ${continueLvl} &bull; ${this._esc(continueCfg?.name || '')}</span>
-            <span class="play-main">CONTINUE MISSION</span>
-          </button>
+          ${continueLvl > 1 ? `
+            <button class="hero-play-btn play-continue" data-nav="continue">
+              <span class="play-badge">LEVEL ${continueLvl} &bull; ${this._esc(continueCfg?.name || '')}</span>
+              <span class="play-main">CONTINUE</span>
+            </button>
+          ` : ''}
         </footer>
       </div>
     `;

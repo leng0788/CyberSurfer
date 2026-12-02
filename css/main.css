@@ -396,6 +396,10 @@ body.high-contrast {
   margin-top: 2px;
 }
 
+.nav-short {
+  display: none;
+}
+
 .nav-teal   { background: linear-gradient(135deg, #00c9a7, #009ffd); }
 .nav-coral  { background: linear-gradient(135deg, #ff5f6d, #ff9966); }
 .nav-sky    { background: linear-gradient(135deg, #2563eb, #06b6d4); }
@@ -605,181 +609,257 @@ body.high-contrast {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
   #main-menu-screen {
-    padding: calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
     overflow: hidden;
     pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 12, 32, 0.56) 0%,
+      rgba(6, 12, 32, 0.04) 24%,
+      rgba(6, 12, 32, 0.04) 68%,
+      rgba(6, 12, 32, 0.72) 100%
+    );
   }
   .lobby-shell {
-    gap: 8px;
+    gap: 10px;
     height: 100%;
+    width: 100%;
   }
+
+  /* 1. Ultra-slim single-row top bar: compact stats left + 3 clean icon buttons right */
   .lobby-top-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
+    order: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
   .lobby-stats-ribbon {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    padding: 5px 6px;
-    border-radius: 12px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    background: rgba(8, 18, 42, 0.74);
+    min-width: 0;
+  }
+  .stat-pill.stat-agent {
+    display: none;
   }
   .stat-pill {
-    padding: 3px 4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
     text-align: center;
     min-width: 0;
   }
   .stat-k {
-    font-size: 0.5rem;
+    font-size: 0.46rem;
     letter-spacing: 0.08em;
   }
   .stat-v {
     font-size: 0.72rem;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .lobby-top-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: nowrap;
     gap: 6px;
-  }
-  .top-icon-btn {
-    justify-content: center;
-    padding: 7px 6px;
-    font-size: 0.66rem;
-    gap: 4px;
-    border-radius: 10px;
-  }
-  .top-icon-btn svg {
-    width: 14px;
-    height: 14px;
     flex-shrink: 0;
   }
+  .top-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 11px;
+    border-width: 1.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+  .top-icon-btn span {
+    display: none;
+  }
+  .top-icon-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Flatten middle wrapper so Stage, Play CTA, and Bottom Dock stack cleanly in exact order */
   .lobby-middle {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    display: contents;
+  }
+  .lobby-right-col {
+    display: none;
+  }
+
+  /* 2. Huge Open 3D Center Stage: crisp Title at top, unobstructed Ranger in middle, slim switcher at feet */
+  .hero-stage-spacer {
+    order: 2;
     flex: 1;
     min-height: 0;
-  }
-  .hero-stage-spacer {
-    order: -1;
-    flex: 1;
-    min-height: 170px;
+    width: 100%;
     padding: 2px 0 4px;
+    justify-content: space-between;
   }
   .hero-center-brand {
     margin-top: 0;
-    gap: 4px;
+    gap: 0;
   }
-  .lobby-edition-tag {
-    font-size: 0.54rem;
-    padding: 2px 8px;
-    letter-spacing: 0.1em;
+  .lobby-edition-tag,
+  .hero-spin-hint {
+    display: none;
   }
   .hero-logo-center {
-    font-size: clamp(1.65rem, 8.2vw, 2.35rem);
-    letter-spacing: 0.04em;
-  }
-  .hero-spin-hint {
-    font-size: 0.56rem;
-    padding: 3px 9px;
-    letter-spacing: 0.12em;
+    font-size: clamp(1.75rem, 8.2vw, 2.55rem);
+    letter-spacing: 0.05em;
+    line-height: 1.05;
   }
   .hero-char-switcher {
     gap: 8px;
+    margin-bottom: 2px;
   }
   .char-cycle-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 1.25rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    border-width: 1.5px;
   }
   .hero-char-plate {
-    padding: 4px 13px;
+    padding: 5px 14px;
+    border-width: 1.5px;
+    background: rgba(8, 18, 42, 0.72);
   }
   .hero-char-name {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
   }
   .hero-char-role {
-    font-size: 0.65rem;
-  }
-  .lobby-nav-rail {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    gap: 6px;
-  }
-  .arcade-nav-btn {
-    flex: 1 1 calc(33.33% - 6px);
-    min-width: 94px;
-    width: auto;
-    padding: 8px 8px;
-    gap: 7px;
-    border-radius: 12px;
-    box-shadow: 0 4px 0 rgba(7, 17, 42, 0.55), 0 6px 14px rgba(0, 0, 0, 0.28);
-  }
-  .arcade-nav-btn:hover {
-    transform: none;
-  }
-  .nav-ico {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-  .nav-ico svg {
-    width: 15px;
-    height: 15px;
-  }
-  .nav-label strong {
-    font-size: 0.68rem;
-  }
-  .nav-label small {
     display: none;
   }
+
+  /* 3. Clean Primary Play CTA directly above the bottom dock */
   .lobby-bottom-cta {
+    order: 3;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding-bottom: 2px;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+  }
+  .lobby-bottom-cta.single-cta {
+    grid-template-columns: 1fr;
   }
   .hero-play-btn {
     min-width: 0;
     width: 100%;
-    padding: 10px 8px;
-    border-radius: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
     border-width: 2px;
+    gap: 1px;
   }
   .play-badge {
-    font-size: 0.52rem;
-    letter-spacing: 0.06em;
-    text-align: center;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
   }
   .play-main {
-    font-size: 0.92rem;
-    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* 4. Unified Sleek 5-Icon Bottom Dock (Subway Surfers Mobile Style) */
+  .lobby-nav-rail {
+    order: 4;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: 100%;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(7, 15, 36, 0.84);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .arcade-nav-btn {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    width: 100%;
+    padding: 6px 2px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: #e2e8f0;
+  }
+  .arcade-nav-btn:hover {
+    transform: none;
+  }
+  .arcade-nav-btn:active {
+    transform: scale(0.94);
+  }
+  .arcade-nav-btn .nav-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+  }
+  .arcade-nav-btn.nav-teal .nav-ico   { background: linear-gradient(135deg, #00c9a7, #009ffd); }
+  .arcade-nav-btn.nav-coral .nav-ico  { background: linear-gradient(135deg, #ff5f6d, #ff9966); }
+  .arcade-nav-btn.nav-sky .nav-ico    { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+  .arcade-nav-btn.nav-amber .nav-ico  { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b1304; }
+  .arcade-nav-btn.nav-violet .nav-ico { background: linear-gradient(135deg, #9333ea, #ec4899); }
+  .nav-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+  .nav-label {
+    align-items: center;
+  }
+  .nav-label strong,
+  .nav-label small {
+    display: none;
+  }
+  .nav-short {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #e2e8f0;
+    white-space: nowrap;
   }
 }
 
-@media (max-width: 720px) and (max-height: 620px) {
-  #main-menu-screen {
-    overflow-y: auto;
-    pointer-events: auto;
+@media (max-width: 760px) and (max-height: 540px) {
+  .hero-logo-center {
+    font-size: 1.45rem;
   }
-  .lobby-shell {
-    height: auto;
-    min-height: 100%;
+  .hero-play-btn {
+    padding: 8px 10px;
   }
-  .hero-stage-spacer {
-    min-height: 150px;
+  .play-badge {
+    display: none;
+  }
+  .lobby-nav-rail {
+    padding: 4px;
+  }
+  .arcade-nav-btn .nav-ico {
+    width: 28px;
+    height: 28px;
   }
 }
 

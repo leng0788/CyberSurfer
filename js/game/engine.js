@@ -666,12 +666,16 @@ export class CyberSurfersEngine {
       this.camera.lookAt(targetLookX, targetLookY, -2);
     } else {
       // Frame the hero full-body right in center stage with wide cosmic sky above & around!
-      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * (this.isPortrait ? 0.35 : 0.65);
-      const camY = (this.isPortrait ? 1.56 : 1.52) + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.07);
-      const camZ = this.isPortrait ? (5.1 + this.portraitFactor * 0.9) : (window.innerWidth < 680 ? 5.3 : 4.35);
-      const lookY = this.isPortrait ? 1.05 : 1.38;
+      const camX = reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.5) * (this.isPortrait ? 0.3 : 0.65);
+      const camY = (this.isPortrait ? 1.48 : 1.52) + (reduced ? 0 : Math.sin(this.menuOrbitAngle * 0.9) * 0.06);
+      const camZ = this.isPortrait ? (4.55 + this.portraitFactor * 0.55) : (window.innerWidth < 680 ? 5.3 : 4.35);
       this.camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 5));
-      this.camera.lookAt(0, lookY, -8);
+      if (this.isPortrait) {
+        // Center hero cleanly in the open middle viewport above the switcher & bottom dock
+        this.camera.lookAt(0, 0.72, 0);
+      } else {
+        this.camera.lookAt(0, 1.38, -8);
+      }
     }
   }
 
