@@ -185,6 +185,13 @@
   font-family: var(--font-display);
   font-weight: 800;
   cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.hud-audio-btn.is-muted {
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.35);
 }
 
 .hud-btn:hover {
@@ -402,44 +409,9 @@
   color: #cbd5e1;
 }
 
-/* Mobile Directional Touch Pad */
+/* On-screen directional pad disabled (swipe & keyboard controls only) */
 .mobile-controls {
-  position: fixed;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  left: 18px;
-  pointer-events: auto;
-  touch-action: none;
-  z-index: 38;
-}
-
-.mobile-dpad {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.touch-mid-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.touch-btn {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: rgba(7, 16, 36, 0.72);
-  border: 1px solid rgba(0, 229, 255, 0.5);
-  color: #fff;
-  font-size: 1.35rem;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: none;
-  backdrop-filter: blur(6px);
-}
-
-.touch-btn:active {
-  background: rgba(0, 229, 255, 0.35);
+  display: none !important;
 }
 
 /* Learning Checkpoint Modal */
@@ -707,7 +679,7 @@
   .hud-right {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr) 34px;
+    grid-template-columns: repeat(4, 1fr) 32px 32px;
     gap: 4px;
     width: 100%;
     align-items: stretch;
@@ -729,7 +701,7 @@
     display: block;
   }
   .hud-btn {
-    width: 34px;
+    width: 32px;
     height: auto;
     min-height: 32px;
     border-radius: 8px;
@@ -870,18 +842,6 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  /* Center ergonomic mobile D-Pad at bottom with safe-area margin */
-  .mobile-controls {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: calc(14px + env(safe-area-inset-bottom));
-  }
-  .touch-btn {
-    width: 58px;
-    height: 52px;
-    background: rgba(7, 16, 36, 0.62);
   }
 
   /* Learning Checkpoint & Report Modals on Portrait */

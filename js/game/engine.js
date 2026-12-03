@@ -160,6 +160,7 @@ export class CyberSurfersEngine {
     this.cameraShake = 0;
     this.gateClearCooldown = 0;
     this.smokeTimer = 0;
+    this.sparkleTimer = 0;
   }
 
   applyGraphicsSettings() {
@@ -194,6 +195,7 @@ export class CyberSurfersEngine {
   }
 
   setCharacter(charConfig) {
+    this.activeCharConfig = charConfig;
     if (this.character) {
       this.scene.remove(this.character.root);
     }
@@ -636,12 +638,22 @@ export class CyberSurfersEngine {
       this.character.root.position.y = 0.06;
     }
 
-    // Emit subtle light smoke when previewing Run or Slide poses in the 3D Locker!
+    // Emit subtle light smoke & neon sparkles when previewing Run or Slide poses in the 3D Locker!
     if (isLocker && (this.previewPose === 'run' || this.previewPose === 'slide')) {
       this.smokeTimer = (this.smokeTimer || 0) - dt;
       if (this.smokeTimer <= 0) {
         this.particles.spawnRunSmoke(new THREE.Vector3(0, 0.05, 0), 0xdbf4ff, this.previewPose === 'slide');
         this.smokeTimer = this.previewPose === 'slide' ? 0.045 : 0.085;
+      }
+      this.sparkleTimer = (this.sparkleTimer || 0) - dt;
+      if (this.sparkleTimer <= 0) {
+        const sparkColors = [
+          this.activeCharConfig?.primaryColor || '#00f5ff',
+          this.activeCharConfig?.accentColor || '#ff4fd8',
+          '#ffffff'
+        ];
+        this.particles.spawnRunSparkles(new THREE.Vector3(0, 0.05, 0), sparkColors, this.previewPose === 'slide');
+        this.sparkleTimer = this.previewPose === 'slide' ? 0.032 : 0.05;
       }
     }
 
@@ -742,8 +754,9 @@ export class CyberSurfersEngine {
     });
 
     this.playerGlow.position.set(this.player.x, this.player.y + 2.2, 1.2);
+    this.playerGlow.intensity = 2.35 + Math.sin(performance.now() * 0.018) * 0.45;
 
-    // Emit soft light smoke behind the character while running or sliding on the ground
+    // Emit soft light smoke & twinkling neon sparkling lights behind the character while running or sliding
     if (!this.player.isJumping) {
       this.smokeTimer -= dt;
       if (this.smokeTimer <= 0) {
@@ -754,6 +767,22 @@ export class CyberSurfersEngine {
           this.player.isSliding
         );
         this.smokeTimer = this.player.isSliding ? 0.038 : 0.068;
+      }
+
+      this.sparkleTimer = (this.sparkleTimer || 0) - dt;
+      if (this.sparkleTimer <= 0) {
+        const sparkColors = [
+          this.activeCharConfig?.primaryColor || '#00f5ff',
+          this.activeCharConfig?.accentColor || '#ff4fd8',
+          this.levelConfig?.theme?.primaryNeon || '#00e5ff',
+          '#ffffff'
+        ];
+        this.particles.spawnRunSparkles(
+          new THREE.Vector3(this.player.x, this.player.y, 0),
+          sparkColors,
+          this.player.isSliding
+        );
+        this.sparkleTimer = this.player.isSliding ? 0.028 : 0.045;
       }
     }
 

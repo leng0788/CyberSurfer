@@ -55,6 +55,13 @@ export class MenuUI {
           </div>
 
           <div class="lobby-top-actions">
+            <button class="top-icon-btn top-audio ${storage.settings.muted ? 'is-muted' : ''}" id="menu-audio-btn" title="${storage.settings.muted ? 'Unmute Music & SFX' : 'Mute Music & SFX'}" aria-label="Toggle Sound">
+              ${storage.settings.muted
+                ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+                : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+              }
+              <span>${storage.settings.muted ? 'Muted' : 'Music'}</span>
+            </button>
             <button class="top-icon-btn top-lecturer" data-nav="lecturer" title="Lecturer Mode">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
               <span>Lecturer</span>
@@ -219,6 +226,10 @@ export class MenuUI {
 
     this.screens.main.querySelector('#hero-prev-char')?.addEventListener('click', () => cycleChar(-1));
     this.screens.main.querySelector('#hero-next-char')?.addEventListener('click', () => cycleChar(1));
+    this.screens.main.querySelector('#menu-audio-btn')?.addEventListener('click', () => {
+      audio.toggleMute();
+      this.renderMainMenu();
+    });
   }
 
   renderLevels() {

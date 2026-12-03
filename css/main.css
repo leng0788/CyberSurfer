@@ -324,6 +324,8 @@ body.high-contrast {
   transform: translateY(-2px);
 }
 
+.top-audio { background: linear-gradient(135deg, #10b981, #00c9a7); }
+.top-audio.is-muted { background: linear-gradient(135deg, #475569, #334155); opacity: 0.85; }
 .top-lecturer { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
 .top-howto { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
 .top-settings { background: linear-gradient(135deg, #f97316, #fb7185); }

@@ -74,7 +74,7 @@ class CyberSurfersApp {
       onOpenDashboard: () => {
         this.hudUI.showHUD(false);
         this.input.setEnabled(false);
-        audio.stopMusic();
+        audio.startMenuMusic();
         this.engine.enterMenuShowcase();
         this.navigate('dashboard');
       },
@@ -220,6 +220,7 @@ class CyberSurfersApp {
 
       this.applyAccessibilityClasses(storage.settings);
       this.engine.enterMenuShowcase(storage.profile.currentLevel || 1);
+      audio.armAutoStartMenu();
 
       bar.style.width = '100%';
       status.textContent = 'Grid Online. Ready to deploy!';
@@ -325,7 +326,7 @@ class CyberSurfersApp {
   }
 
   returnToMainMenu() {
-    audio.stopMusic();
+    audio.startMenuMusic();
     this.hudUI.showHUD(false);
     this.input.setEnabled(false);
     this.engine.enterMenuShowcase(storage.profile.currentLevel || 1);

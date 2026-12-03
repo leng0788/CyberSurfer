@@ -56,16 +56,36 @@ function createSparkleTexture() {
   return tex;
 }
 
+function createNeonSparkleTexture() {
+  // Smooth glowing radial ember orb matching the flaming sky dragons (white-alpha so any neon color tints vibrantly)
+  const canvas = document.createElement('canvas');
+  canvas.width = 96;
+  canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createRadialGradient(48, 48, 3, 48, 48, 44);
+  g.addColorStop(0.0, 'rgba(255, 255, 245, 1)');
+  g.addColorStop(0.3, 'rgba(255, 245, 220, 0.92)');
+  g.addColorStop(0.65, 'rgba(255, 220, 195, 0.48)');
+  g.addColorStop(1.0, 'rgba(255, 200, 180, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 96, 96);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export class ParticleSystem {
   constructor(scene) {
     this.scene = scene;
     this.particles = [];
     this.smokePuffs = [];
     this.sparkles = [];
+    this.runSparkles = [];
     this.shockwaves = [];
     this.sharedGeo = new THREE.OctahedronGeometry(0.11, 0);
     this.smokeTex = createSmokeTexture();
     this.sparkleTex = createSparkleTexture();
+    this.neonSparkleTex = createNeonSparkleTexture();
     this.ambientPoints = this._createAmbientDust();
     this.scene.add(this.ambientPoints);
   }
@@ -130,6 +150,56 @@ export class ParticleSystem {
       life: maxLife,
       maxLife
     });
+  }
+
+  /**
+   * Emits fine dragon-style glowing neon ember orbs trailing behind the character while running or sliding.
+   */
+  spawnRunSparkles(position, colors = [0x00f5ff, 0xff4fd8, 0xffffff], isSlide = false) {
+    const count = isSlide ? 4 : 3;
+    for (let i = 0; i < count; i++) {
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      const mat = new THREE.SpriteMaterial({
+        map: this.neonSparkleTex,
+        color: col,
+        transparent: true,
+        opacity: 0.86,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      const isFootEmber = isSlide || i % 2 === 0;
+      const startScale = isFootEmber
+        ? (0.14 + Math.random() * 0.11)
+        : (0.11 + Math.random() * 0.1);
+      sprite.scale.set(startScale, startScale, 1);
+
+      const offsetX = (Math.random() - 0.5) * (isSlide ? 0.72 : 0.56);
+      const offsetY = isFootEmber
+        ? (0.08 + Math.random() * 0.24)
+        : (0.45 + Math.random() * 0.65);
+      const offsetZ = 0.25 + Math.random() * 0.35;
+
+      sprite.position.set(
+        position.x + offsetX,
+        position.y + offsetY,
+        position.z + offsetZ
+      );
+      this.scene.add(sprite);
+
+      const maxLife = 0.42 + Math.random() * 0.32;
+      this.runSparkles.push({
+        sprite,
+        vel: new THREE.Vector3(
+          (Math.random() - 0.5) * (isSlide ? 1.6 : 1.1),
+          0.55 + Math.random() * 1.1,
+          2.2 + Math.random() * 2.0
+        ),
+        startScale,
+        life: maxLife,
+        maxLife
+      });
+    }
   }
 
   /**
@@ -279,6 +349,25 @@ export class ParticleSystem {
       sp.sprite.material.opacity = Math.min(1, ratio * 1.35);
     }
 
+    // Update dragon-style glowing neon ember trail behind the running character
+    for (let i = this.runSparkles.length - 1; i >= 0; i--) {
+      const em = this.runSparkles[i];
+      em.life -= dt;
+      if (em.life <= 0) {
+        this.scene.remove(em.sprite);
+        em.sprite.material.dispose();
+        this.runSparkles.splice(i, 1);
+        continue;
+      }
+      em.sprite.position.x += em.vel.x * dt;
+      em.sprite.position.y += em.vel.y * dt;
+      em.sprite.position.z += (em.vel.z + forwardSpeed * 0.48) * dt;
+      const ratio = em.life / em.maxLife;
+      const sc = em.startScale * (0.55 + (1 - ratio) * 1.15);
+      em.sprite.scale.set(sc, sc, 1);
+      em.sprite.material.opacity = ratio * 0.88;
+    }
+
     // Update burst particles
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
@@ -332,6 +421,11 @@ export class ParticleSystem {
       sp.sprite.material.dispose();
     }
     this.sparkles = [];
+    for (const sp of this.runSparkles) {
+      this.scene.remove(sp.sprite);
+      sp.sprite.material.dispose();
+    }
+    this.runSparkles = [];
     for (const sw of this.shockwaves) {
       this.scene.remove(sw.mesh);
       sw.mesh.geometry.dispose();
